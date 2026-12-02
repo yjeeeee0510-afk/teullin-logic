@@ -50,4 +50,36 @@
     }).catch(function(e){busy=false;return {rewarded:false,stage:(e&&e.stage)||'초기화',msg:(e&&e.msg)||msg(e)}});
   }
   C.Plugins.RewardedAds={show:show};
+  // 8.1 띠 광고(메인 화면만): show()는 처음엔 showBanner, 다음부터 resumeBanner. 높이가 바뀌면 onSize(높이 px)를 부른다.
+  var bannerUp=false,bannerBusy=false,sizeCb=null,sizeSub=false;
+  function bannerShow(){
+    if(!CFG.banner||bannerBusy)return Promise.resolve(false);bannerBusy=true;
+    return init().then(function(){var A=admob();
+      var sub=sizeSub?Promise.resolve():Promise.resolve(A.addListener('bannerAdSizeChanged',function(e){try{if(sizeCb)sizeCb((e&&e.height)|0)}catch(x){}})).then(function(){sizeSub=true});
+      return sub.then(function(){
+        if(bannerUp)return A.resumeBanner();
+        return Promise.resolve(A.showBanner({adId:CFG.banner,adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:!!CFG.testing})).then(function(){bannerUp=true});
+      });
+    }).then(function(){bannerBusy=false;return true},function(){bannerBusy=false;return false});
+  }
+  function bannerHide(){var A=admob();if(!A||!bannerUp)return Promise.resolve();return Promise.resolve(A.hideBanner()).then(function(){if(sizeCb)sizeCb(0)},function(){})}
+  C.Plugins.BannerAds={show:bannerShow,hide:bannerHide,onSize:function(f){sizeCb=f}};
+  // 8.1 전면 광고: 불러와서 보여 주고, 닫히거나 실패하면 끝(보상 없음). 1분 안에 안 끝나면 정리.
+  var interBusy=false;
+  function interShow(){
+    if(!CFG.interstitial||interBusy)return Promise.resolve(false);interBusy=true;
+    return init().then(function(){var A=admob();
+      return new Promise(function(resolve){
+        var done=false,subs=[];
+        function finish(ok){if(done)return;done=true;interBusy=false;subs.forEach(function(x){try{x.remove()}catch(e){}});resolve(ok)}
+        function on(ev,fn){return Promise.resolve(A.addListener(ev,fn)).then(function(h){if(h)subs.push(h)})}
+        Promise.all([on('interstitialAdDismissed',function(){finish(true)}),on('interstitialAdFailedToLoad',function(){finish(false)}),on('interstitialAdFailedToShow',function(){finish(false)})])
+          .then(function(){return A.prepareInterstitial({adId:CFG.interstitial,isTesting:!!CFG.testing})})
+          .then(function(){return A.showInterstitial()})
+          .catch(function(){finish(false)});
+        setTimeout(function(){finish(false)},60000);
+      });
+    }).catch(function(){interBusy=false;return false});
+  }
+  C.Plugins.InterAds={show:interShow};
 })();
