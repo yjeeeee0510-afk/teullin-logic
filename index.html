@@ -1367,6 +1367,76 @@ body.candy-play #board{flex-direction:column}
 .me-pin::after{content:"";width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid #ff3d7f;margin-top:-1px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 @keyframes meBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
 @media (prefers-reduced-motion:reduce){.me-pin{animation:none}}
+
+/* ===== 8.0 번호 칸 화면 (본 게임·과자 나라 공통) ===== */
+.map-wrap.lv{display:flex;flex-direction:column;height:100%;background:linear-gradient(var(--lvbg,#e3f5d3),#fbfdf8)}
+body.menu-mode .panel:has(.map-wrap.lv){background:var(--card,#fff)}
+.lv-bar{display:flex;align-items:center;gap:5px;padding:calc(max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px)) + 10px) max(12px,max(env(safe-area-inset-right,0px),var(--safe-area-inset-right,0px))) 6px max(12px,max(env(safe-area-inset-left,0px),var(--safe-area-inset-left,0px)))}
+.lv-bar .mb-chip{padding:5px 9px;font-size:14px;align-items:center}
+.lv-bar .mb-chip .ico{width:18px;height:18px}
+.lv-bar .heart-chip em{display:none}
+.lv-bar .mb-prof{position:relative}
+.lv-bar .mb-prof>.dot{display:none;position:absolute;top:2px;left:34px;width:12px;height:12px;border-radius:50%;background:#ff3b5c;border:2px solid #fff;z-index:2}
+.lv-bar .mb-prof.has>.dot{display:block}
+.lv-bar .mb-prof .pf-st{display:none}
+.lv-cont{display:flex;align-items:center;gap:12px;margin:4px max(14px,max(env(safe-area-inset-right,0px),var(--safe-area-inset-right,0px))) 8px max(14px,max(env(safe-area-inset-left,0px),var(--safe-area-inset-left,0px)));padding:10px 14px;border:0;border-radius:18px;cursor:pointer;font:inherit;text-align:left;
+  background:linear-gradient(#ffe066,#ffb81c);box-shadow:0 4px 0 #d48d00,0 8px 16px rgba(0,0,0,.18);color:#3a2a00}
+.lv-cont:active{transform:translateY(2px);box-shadow:0 2px 0 #d48d00}
+.lv-cf{width:54px;height:54px;flex:none;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,color-mix(in srgb,var(--c) 40%,#fff) 80%);display:grid;place-items:center;overflow:hidden}
+.lv-cf svg,.lv-cf img{width:92%;height:92%;object-fit:contain}
+.lv-ct{flex:1;min-width:0;display:flex;flex-direction:column}
+.lv-ct b{font-size:21px;font-weight:900;white-space:nowrap}
+.lv-ct small{font-size:13px;font-weight:700;color:#6b4e00}
+.lv-play{width:40px;height:40px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;color:#e09a00}
+.map.lv-list{flex:1;min-height:0;height:auto!important;overflow-y:auto;overflow-x:hidden;padding:0 max(14px,max(env(safe-area-inset-right,0px),var(--safe-area-inset-right,0px))) 16px max(14px,max(env(safe-area-inset-left,0px),var(--safe-area-inset-left,0px)));background:none;-webkit-overflow-scrolling:touch}
+.lv-zone{margin:0 -6px 14px;padding:4px 6px 6px}
+.lv-ban{position:relative;height:80px;border-radius:16px;overflow:hidden;margin:6px 0 10px;background-size:cover;background-position:center 60%;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.lv-ban::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 75%)}
+.lv-ban>div{position:absolute;left:14px;top:50%;transform:translateY(-50%);z-index:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.lv-ban b{font-size:21px;font-weight:900}
+.lv-ban span{font-size:13px;font-weight:700;display:flex;align-items:center;gap:4px}
+.lv-ban span img.uico{width:15px;height:15px}
+.lv-zone.locked .lv-ban{filter:grayscale(.8) brightness(.9)}
+.lv-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lv-c{position:relative;aspect-ratio:1/1.12;border:0;margin:0;padding:3px 0 0;border-radius:14px;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.13);display:flex;flex-direction:column;align-items:center;font:inherit;color:#2b2f3a;cursor:pointer}
+.lv-c:active{transform:scale(.95)}
+.lv-f{width:72%;aspect-ratio:1;display:block}
+.lv-f svg,.lv-f img{width:100%;height:100%;object-fit:contain;display:block}
+.lv-n{font-size:12.5px;font-weight:900;line-height:1.05}
+.lv-c .nstars{position:static;display:flex;gap:0;transform:none;margin-top:1px}
+.lv-c .nstars>span svg,.lv-c .nstars>span img.uico{width:12px;height:12px}
+.lv-c .nstars .s2 svg,.lv-c .nstars .s2 img.uico{width:12px;height:12px;transform:none}
+.lv-ty{position:absolute;top:2px;right:2px;width:17px;height:17px;z-index:1}
+.lv-ty img.uico,.lv-ty svg{width:100%;height:100%}
+.lv-chal{position:absolute;top:1px;left:4px;font-style:normal;font-size:12px;font-weight:900;color:#9b51e0;z-index:1}
+.lv-c.lock{background:#eef0f3;cursor:default}
+.lv-c.lock .lv-f{filter:grayscale(1);opacity:.35}
+.lv-lk{position:absolute;top:22%;left:50%;transform:translateX(-50%);width:22px;height:22px}
+.lv-lk img.uico{width:100%;height:100%}
+.lv-c.cur{outline:3px solid #ffb81c;box-shadow:0 0 0 6px rgba(255,216,77,.4)}
+.lv-c .me-pin{position:absolute;bottom:auto;animation:none;top:-9px;left:50%;transform:translateX(-50%) scale(.8);transform-origin:50% 0;z-index:3;pointer-events:none;margin:0}
+.lv-c .me-pin .me-av{display:none}
+.lv-c .me-pin::after{display:none}
+.lv-c .oth-dot{position:absolute;bottom:2px;right:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--oc,#4dabf7);overflow:hidden;z-index:2}
+.lv-c .oth-dot svg{width:100%;height:100%}
+.lv-c .oth-dot b{position:absolute;right:-2px;bottom:-3px;font-size:9px;color:#fff;background:#4dabf7;border-radius:6px;padding:0 3px}
+.lv-foot{flex:none;padding:6px max(14px,max(env(safe-area-inset-right,0px),var(--safe-area-inset-right,0px))) calc(max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)) + 10px) max(14px,max(env(safe-area-inset-left,0px),var(--safe-area-inset-left,0px)));background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.7) 30%)}
+.lv-mid{display:flex;gap:10px;margin-bottom:8px}
+.lv-side{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:16px;padding:5px 10px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);font:inherit;font-weight:900;font-size:16px;color:#e8508f;cursor:pointer;position:relative}
+.lv-side img{width:38px;height:38px;object-fit:contain}
+.lv-side .zface,.lv-side .lv-sf{width:38px;height:38px;display:block}
+.lv-side:active{transform:translateY(2px)}
+.lv-side .dot{position:absolute;right:8px;top:6px;width:12px;height:12px;border-radius:50%;background:#ff3b5c;border:2px solid #fff}
+.lv-side.done .dot{display:none}
+.lv-bot{display:flex;gap:10px}
+.candy-lv .lv-cont{background:linear-gradient(#ffa3cc,#ff6fa8);box-shadow:0 4px 0 #d94c86,0 8px 16px rgba(0,0,0,.18);color:#fff}
+.candy-lv .lv-ct small{color:#fff}.candy-lv .lv-play{color:#ff6fa8}
+.cd-cf img,.cd-f img{width:100%;height:100%;object-fit:contain}
+.lv-f.cd-f{width:76%;margin-top:2px}
+.lv-side.cd-puz{color:#2f7de1}.lv-side.cd-day{color:#f07d00}
+.lv-bot .mb-btn{flex:1;justify-content:center;font-size:18px;padding:11px 12px;border-radius:16px}
+.lv-bot .mb-btn img.uico,.lv-bot .mb-btn .ico{width:24px;height:24px}
+@media (max-width:370px){.lv-bar .mb-chip{padding:4px 7px;font-size:13px}.lv-ct b{font-size:18px}.lv-cf{width:46px;height:46px}}
 </style>
 </head>
 <body>
@@ -1386,7 +1456,7 @@ window.addEventListener('error',function(e){var w=document.getElementById('intro
     <p class="intro-warn" id="introWarn">게임이 아직 실행되지 않았어요. 미리보기 화면(파일 앱·카카오톡 등)에서는 게임이 동작하지 않으니 Safari나 Chrome 브라우저로 열어 주세요.</p>
   </div>
   <span class="intro-made" id="introMade">Made by 중독 게임사</span>
-  <span class="intro-ver" id="introVer" aria-label="패치 버전">패치 7.9</span>
+  <span class="intro-ver" id="introVer" aria-label="패치 버전">패치 8.0</span>
 </div>
 <div class="wrap">
   <header class="top">
@@ -2806,7 +2876,7 @@ function addMiss(){
 function failStage(){
   if(!running||!S)return;
   elapsedFrozen=performance.now()-t0;running=false;
-  const round=S.round,lost=!!S.held,S0=S,adOk=ADS.can('cont')&&!S0.adc;   // 이어하기를 위해 상태를 들고 있음
+  const round=S.round,lost=!isAdmin()&&takeHeart(),S0=S,adOk=false;   // 8.0: 실패할 때만 하트 1개, 이어하기 광고 없앰
   S=null;save();ACH.onFail(round);updWalletUI();
   setTimeout(()=>{
     NATIVE.buzz('bad');SFX.play('fail');
@@ -2870,7 +2940,7 @@ function clearStage(){
     if(toDock){store.set('sekan-viewz',zoneOf(round));dockFocus=true}
     $('#mEyebrow').textContent=`라운드 ${round} · ${STAGES[stageNo].name}`;
     $('#mTitle').textContent=round===MAXR?`${MAXR}라운드 완주!`:'라운드 클리어!';
-    $('#mNext').textContent=toDock?`선착장으로 가기 · ${ZONES[zoneOf(round+1)].name}`:round<MAXR?`라운드 ${round+1} 도전 · ${STAGES[typeOf(round+1)].name}`:'라운드 선택으로';
+    $('#mNext').textContent=toDock?`${ZONES[zoneOf(round+1)].name} 열기 ▶`:round<MAXR?`라운드 ${round+1} 도전 · ${STAGES[typeOf(round+1)].name}`:'라운드 선택으로';
   }else{
     S.stage++;save();
     $('#mEyebrow').textContent=`라운드 ${round} · ${S.stage}단계`;
@@ -2880,7 +2950,8 @@ function clearStage(){
   renderStats();
   $('#mStats').innerHTML=`<dt>걸린 시간</dt><dd>${fmt(elapsedFrozen)}</dd><dt>기본 점수</dt><dd>+${base}</dd><dt>시간 보너스</dt><dd>+${bonus}</dd>${comboPts?`<dt>콤보 보너스</dt><dd>+${comboPts}</dd>`:''}${pen?`<dt>실수·힌트</dt><dd>−${pen}</dd>`:''}<dt>얻은 점수</dt><dd class="big">+${pts}</dd>${extra}`;
   {const ab=$('#mAd'),dbl=coinSfx-(chalWon&&!isAdmin()?CHAL_BONUS:0);   // 도전 보너스는 2배에서 뺌
-   if(ab){ab.hidden=!(dbl>0&&ADS.can('double'));ab.disabled=false;ab.textContent=`▶ 광고 보고 코인 2배 (+${dbl})`;
+   if(ab){ab.hidden=true;   // 8.0: 코인 2배 광고 없앰
+     ab.disabled=false;ab.textContent=`▶ 광고 보고 코인 2배 (+${dbl})`;
      ab.onclick=async()=>{ab.disabled=true;if(await ADS.show('double')){W().coins+=dbl;walletChanged();ab.hidden=true;ADS.say(`코인 +${dbl}`);const cd=document.querySelector('#mStats .coin-dd');if(cd)cd.insertAdjacentHTML('beforeend',' <small>(광고 +'+dbl+')</small>')}else ab.disabled=false}}}
   const STAR=UI('icoStar','st-on')+UI('icoStarEmpty','st-off');
   $('#mStars').innerHTML=[0,1,2].map(k=>`<span class="s${k+1} ${k<nStars?'on':'off'}" style="--d:${0.25+k*0.22}s">${STAR}</span>`).join('');
@@ -2907,14 +2978,13 @@ $('#mRetry').addEventListener('click',()=>{if(!retryRound)return;pendingNext=0;$
 
 /* ---------- round select ---------- */
 function startRound(n){
-  // 하트 1개를 걸고 시작 (운영진은 하트를 쓰지 않음). 앞에서 하던 판이 남아 있으면 그 하트는 포기로 잃는다.
+  // 8.0: 하트는 시작할 때 걸지 않고 실패했을 때만 1개 줄어든다. 0개면 시작 못 함(광고·상점으로 받기). 운영진은 하트를 쓰지 않음.
   const adm=isAdmin();
   if(!adm){regenHearts();if(W().hearts<=0){if(inGame)showMenu();noHeart();return}}
   S=null;save();
-  if(!adm)takeHeart();
   if(zoneOf(n)<=P.revealed||adm)store.set('sekan-viewz',zoneOf(n));
   shownScore=0;
-  S={round:n,stage:typeOf(n),score:0,stars:[],seed:Math.floor(Math.random()*1e9),held:!adm,miss:0};save();startStage();
+  S={round:n,stage:typeOf(n),score:0,stars:[],seed:Math.floor(Math.random()*1e9),held:false,miss:0};save();startStage();
 }
 const LOCK=UI('icoLock');
 function tierText(a,b){
@@ -3095,106 +3165,70 @@ function openZoneList(){
   sh.querySelector('#zlNo').addEventListener('click',closeSheet);
   sh.querySelectorAll('.zl-it:not([disabled])').forEach(b=>b.addEventListener('click',()=>{store.set('sekan-viewz',+b.dataset.z);closeSheet();showMenu()}));
 }
+// 8.0 번호 칸 화면: 큰 이어하기 버튼 + 지역 배너 + 5열 라운드 칸 (섬 지도·선착장·배 이동은 쓰지 않음)
+const LV_BG=['#e3f5d3','#d9effc','#eaf1fb','#e7e2fb','#fdf3f8','#fff6e2'];
+function lvCell(n){
+  const rec=P.rounds[n],open=n<=openMax(),z=ZODIAC.idx(n);
+  const cls=rec?'clear':n===P.unlocked||(n<P.unlocked&&!isAdmin())?'next':open?'adm':'lock';
+  const cur=n===P.unlocked&&!rec;
+  const label=rec?`라운드 ${n}, 별 ${rec.stars||1}개`:open?`라운드 ${n} 도전`:`라운드 ${n} 잠김`;
+  return `<button type="button" class="lv-c ${cls}${cur?' cur':''}" data-r="${n}" ${open?'':'aria-disabled="true"'} aria-label="${label} (${ZODIAC.NAMES[z]})" style="--c:${ZODIAC.COLORS[z]}">
+    ${cur?mePin():''}${isMirror(n)?'<i class="lv-chal" title="도전 라운드 · 거울">⇄</i>':isRotate(n)?'<i class="lv-chal" title="도전 라운드 · 회전">⟳</i>':''}<i class="lv-ty">${TYPE_ICON[typeOf(n)]}</i>
+    <span class="lv-f">${ZODIAC.face(z)}</span>${open?'':`<i class="lv-lk">${LOCK}</i>`}<b class="lv-n">${n}</b>${rec?starRow(rec.stars||1):''}</button>`;
+}
 function showMenu(){
   if(CANDY.isOn()){CANDY.showMap();return}
   snapRun();
   inGame=false;paused=false;stageToken++;running=false;elapsedFrozen=0;spot=null;document.body.classList.remove('game-mode','candy-mode','candy-play');
   $('#veil').hidden=true;$('#track').hidden=true;$('#menuBtn').hidden=true;
   $('#pTitle').textContent='라운드 선택';
-  $('#pDesc').textContent='라운드마다 틀린그림 → 로직 → 퍼즐이 번갈아 나와요. 지역마다 난이도가 한 단계씩 올라가요(아주 쉬움 → 쉬움 → 보통 → 어려움 → 아주 어려움). 지역의 마지막 라운드를 깨고 그 지역 별을 70% 모으면 선착장에서 다음 지역으로 갈 수 있어요.';
-  const starsTotal=Object.values(P.rounds).reduce((a,x)=>a+(x.stars||1),0);
+  $('#pDesc').textContent='라운드마다 틀린그림 → 로직 → 퍼즐이 번갈아 나와요. 지역마다 난이도가 한 단계씩 올라가요. 지역의 마지막 라운드를 깨면 다음 지역이 열려요.';
   $('#pTools').innerHTML='';
   MG.inject();document.body.classList.add('menu-mode');
-  {const mv=isAdmin()?ZONES.length-1:Math.min(P.revealed,zoneOf(openMax()));let v=store.get('sekan-viewz',null);if(v==null)v=mv;VIEWZ=Math.max(0,Math.min(mv,v|0))}
-  const H=islBot(VIEWZ)+MAP_BOT(VIEWZ);
-  let h='';
-  const TROPHY=UI('icoTrophy');
-  const GEAR=UI('icoGear');
-  h+=`<div class="map-wrap"><div class="map-bar"><button type="button" class="mb-prof" id="profBtn" aria-label="내 프로필">${profInner()}</button><span class="mb-sp"></span><span class="mb-chip coin" title="보유 코인">${ICON.coin}<b data-coins>${W().coins.toLocaleString()}</b></span><button type="button" class="mb-btn ic ach-btn" id="achBtn" aria-label="업적">${ICON.medal}<i class="dot"></i></button><button type="button" class="mb-btn ic" id="setBtn" aria-label="설정">${GEAR}</button></div>${S?`<button type="button" class="mb-resume" id="resumeBtn">라운드 ${S.round} 이어하기 ▶</button>`:''}<div class="map" id="map"><div class="map-inner" style="height:${H}px;background:radial-gradient(ellipse 14px 3px at 50% 50%,rgba(255,255,255,.55),transparent 70%) 0 0/36px 42px,linear-gradient(${VOY.sea[VIEWZ][0]},${VOY.sea[VIEWZ][1]})">`;
-  // 보고 있는 지역 하나: 땅은 화면 너비를 꽉 채우고, 위·아래 끝에만 바다와 선착장
-  const openZone=VIEWZ,Z=ZONES[VIEWZ],landTop=islTop(VIEWZ),landBot=islBot(VIEWZ);
-  h+=`<div class="zones"><div class="zone ${Z.cls}" style="top:${landTop}px;height:${landBot-landTop}px">${landHTML(VIEWZ,landBot-landTop)}</div></div>`;
-  if(SHORE_TOP[VIEWZ]&&VIEWZ<ZONES.length-1)h+=`<div class="shore-top" style="height:${landTop+150}px;background-image:url('${embedded(SHORE_TOP[VIEWZ])}')"></div>`;
-  // 아래쪽 끝(돌아가는 선착장)은 같은 바닷가 그림을 위아래로 뒤집어서
-  if(SHORE_TOP[VIEWZ]&&VIEWZ>0)h+=`<div class="shore-bot" style="top:${landBot-150}px;height:${MAP_BOT(VIEWZ)+150}px;background-image:url('${embedded(SHORE_TOP[VIEWZ])}')"></div>`;
-  for(let g=ZSTART[VIEWZ]/10;g<ZSTART[VIEWZ+1]/10;g++){
-    const lo=g*10+1,hi=g*10+10;
-    const top_=hi===zHi(VIEWZ),y=top_?mapY(hi)-MAP.STEP*0.75:(mapY(hi)+mapY(hi+1))/2;
-    const ax=top_?mapX(hi):(mapX(hi)+mapX(hi+1))/2;
-    h+=`<div class="tier ${ax>50?'l':'r'}" style="top:${y}px" title="${tierText(lo,hi)}"><b>${lo}–${hi}</b>${lo===zLo(VIEWZ)?`<small>${Z.lvl} · ${Z.name}</small>`:''}</div>`;
+  // 지역 열림: 지역 마지막 라운드를 깨면 바로 다음 지역 (별 조건·배 이동 없음)
+  if(!isAdmin()&&P.revealed<zoneOf(P.unlocked)){P.revealed=zoneOf(P.unlocked);saveP();arriveZ=P.revealed}
+  const topZ=isAdmin()?ZONES.length-1:Math.min(ZONES.length-1,P.revealed);
+  VIEWZ=Math.min(topZ,zoneOf(P.unlocked));store.set('sekan-viewz',VIEWZ);
+  const GEAR=UI('icoGear'),TROPHY=UI('icoTrophy');
+  const cr=S&&S.round?S.round:Math.min(MAXR,P.unlocked),ct=typeOf(cr);
+  let h=`<div class="map-wrap lv" style="--lvbg:${LV_BG[zoneOf(cr)]}"><div class="lv-bar"><button type="button" class="mb-prof" id="profBtn" aria-label="내 프로필">${profInner()}<i class="dot"></i></button><span class="mb-sp"></span>
+    <span class="mb-chip coin" title="보유 코인">${ICON.coin}<b data-coins>${W().coins.toLocaleString()}</b></span>
+    <button type="button" class="mb-chip heart-chip" id="heartChip" aria-label="보유 하트">${ICON.heart}<b data-hearts>${W().hearts}</b><em data-heart-next>${heartNextTxt(false)}</em></button>
+    <button type="button" class="mb-chip hint-chip" id="hintChip" aria-label="보유 힌트">${ICON.bulb}<b data-hints>${W().hints}</b></button>
+    <span class="mb-sp"></span><button type="button" class="mb-btn ic" id="setBtn" aria-label="설정">${GEAR}</button><span id="achBtn" hidden></span></div>
+    <button type="button" class="lv-cont" id="resumeBtn"><span class="lv-cf" style="--c:${ZODIAC.COLORS[ZODIAC.idx(cr)]}">${ZODIAC.face(ZODIAC.idx(cr))}</span><span class="lv-ct"><b>라운드 ${cr} 이어하기</b><small>${STAGES[ct].name} · ${ZONES[zoneOf(cr)].name}</small></span><span class="lv-play" aria-hidden="true">▶</span></button>
+    <div class="map lv-list" id="map">`;
+  for(let z=0;z<=Math.min(ZONES.length-1,topZ+1);z++){
+    const Z=ZONES[z],locked=z>topZ;
+    h+=`<section class="lv-zone${locked?' locked':''}" data-z="${z}"><div class="lv-ban" style="background-image:url('${embedded(GAME_BG[z])}')"><div><b>${Z.name}</b><span>${locked?`${LOCK} ${zHi(z-1)}라운드를 깨면 열려요`:`${Z.lvl} · ${zLo(z)}~${zHi(z)} · ★ ${zoneStars(z)} / ${zLen(z)*3}`}</span></div></div>`;
+    if(!locked){h+='<div class="lv-grid">';for(let n=zLo(z);n<=zHi(z);n++)h+=lvCell(n);h+='</div>'}
+    h+='</section>';
   }
-  // 조약돌 (깬 라운드에서 다음 라운드, 마지막 라운드에서 선착장까지)
-  const PB=pebblesHTML(openZone,Math.max(320,$('#board').clientWidth||innerWidth));h+=PB.html;
-  // 위쪽 선착장: 다음 지역으로
-  if(VIEWZ<ZONES.length-1){
-    const nz=VIEWZ+1,cleared=openMax()>=zLo(nz),have=zoneStars(VIEWZ),need=zoneNeed(VIEWZ),
-      starOk=isAdmin()||P.revealed>=nz||have>=need,ready=cleared&&starOk,first=ready&&P.revealed<nz;
-    dockMsg=!cleared?`${zHi(VIEWZ)}라운드를 깨면 출발할 수 있어요`:!starOk?`별 ${need-have}개를 더 모으면 출발할 수 있어요`:'';
-    h+=`<button type="button" class="dock-go up${ready?' can':' locked'}${first?' first':''}" id="dockUp" style="top:${landTop-118}px" aria-label="${ready?`${ZONES[nz].name}로 배 타고 가기`:'아직 잠긴 선착장'}">
-      <span class="dk-tag">${ready?`${nz===5?'✨':nz===4?'☁️':'⛵'} ${roName(ZONES[nz].name)} 출발`:!cleared?`${LOCK} ${zHi(VIEWZ)}라운드를 깨면 출발`:`${LOCK} ★ ${have} / ${need} 모으면 출발`}</span>
-      <img class="dk-dock" src="${embedded(sprPath(MAP_DOCK[VIEWZ]))}" alt=""><img class="dk-boat" src="${embedded(sprPath(MAP_BOATS[VIEWZ]))}" alt=""></button>`;
-    h+=`<div class="sea-deco bob" style="left:14%;top:${landTop-150}px;width:70px"><img src="${embedded(sprPath(MAP_DECO[VIEWZ]+'A'))}" alt=""></div><div class="sea-deco bob" style="left:86%;top:${landTop-124}px;width:50px"><img src="${embedded(sprPath(MAP_DECO[VIEWZ]+'B'))}" alt=""></div>`;
-  }
-  // 아래쪽 선착장: 앞 지역으로 돌아가기
-  if(VIEWZ>0){
-    const pz=VIEWZ-1;
-    h+=`<button type="button" class="dock-go down can" id="dockDown" style="top:${landBot-8}px" aria-label="${ZONES[pz].name}로 돌아가기">
-      <img class="dk-dock" src="${embedded(sprPath(MAP_DOCK[VIEWZ]))}" alt=""><img class="dk-boat" src="${embedded(sprPath(MAP_BOATS[pz]))}" alt="">
-      <span class="dk-tag">◀ ${roName(ZONES[pz].name)} 돌아가기</span></button>`;
-    h+=`<div class="sea-deco bob" style="left:82%;top:${landBot+150}px;width:70px"><img src="${embedded(sprPath(MAP_DECO[VIEWZ]+'A'))}" alt=""></div><div class="sea-deco bob" style="left:15%;top:${landBot+170}px;width:50px"><img src="${embedded(sprPath(MAP_DECO[VIEWZ]+'B'))}" alt=""></div>`;
-  }
-  // 라운드 칸
-  for(let n=zHi(VIEWZ);n>=zLo(VIEWZ);n--){
-    const rec=P.rounds[n],open=n<=openMax();
-    const cls=rec?'clear':n===P.unlocked||(n<P.unlocked&&!isAdmin())?'next':open?'adm':'lock';
-    const stars=rec?starRow(rec.stars||1):'';
-    const label=rec?`라운드 ${n}, 별 ${rec.stars||1}개, 최고 ${rec.best.toLocaleString()}점`:open?`라운드 ${n} 도전`:`라운드 ${n} 잠김`;
-    h+=`<div class="node ${cls}${n===MAXR?' final':''}" style="left:${mapX(n)}%;top:${mapY(n)}px;--c:${ZODIAC.COLORS[ZODIAC.idx(n)]}">${stars}
-      <button type="button" class="nd" data-r="${n}" ${open?'':'disabled'} aria-label="${label} (${ZODIAC.NAMES[ZODIAC.idx(n)]})">${ZODIAC.face(ZODIAC.idx(n))}<span class="num">${n}</span><i class="ty t${typeOf(n)}" title="${STAGES[typeOf(n)].name}">${TYPE_ICON[typeOf(n)]}</i>${isMirror(n)?'<i class="chal" title="도전 라운드 · 거울">⇄</i>':isRotate(n)?'<i class="chal" title="도전 라운드 · 회전">⟳</i>':''}${open||rec?'':`<i class="lk">${LOCK}</i>`}</button>
-      ${cls==='next'?`${mePin()}<span class="tag">도전 · ${TYPE_SHORT[typeOf(n)]}</span>`:n===MAXR&&!rec?'<span class="tag">FINAL</span>':''}</div>`;
-  }
-  h+=`</div></div><div class="map-hint"><button type="button" id="toCur">↓ 지금 라운드로</button></div>
-    <div class="map-foot"><div class="mf-chips"><button type="button" class="mb-chip heart-chip" id="heartChip" aria-label="보유 하트">${ICON.heart}<b data-hearts>${W().hearts}</b><small>/${HEART_MAX}</small><em data-heart-next>${heartNextTxt(false)}</em></button><button type="button" class="mb-chip hint-chip" id="hintChip" aria-label="보유 힌트">${ICON.bulb}<b data-hints>${W().hints}</b><small>/${HINT_MAX}</small><em data-hint-next></em></button></div><span class="mb-sp"></span>
-    <button type="button" class="mb-btn shop" id="shopBtn">${ICON.cart}<span>상점</span></button><button type="button" class="mb-btn" id="rankBtn">${TROPHY}<span>랭킹</span></button></div></div>`;
+  h+=`</div><div class="lv-foot"><div class="lv-mid"><button type="button" class="lv-side" id="candyGo" aria-label="과자 나라로 가기"><img src="${embedded('img/candy/btnCandyHouse.webp')}" alt=""><span>과자 나라</span></button></div>
+    <div class="lv-bot"><button type="button" class="mb-btn shop" id="shopBtn">${ICON.cart}<span>상점</span></button><button type="button" class="mb-btn" id="rankBtn">${TROPHY}<span>랭킹</span></button></div></div></div>`;
   const board=$('#board');board.innerHTML=h;
-  OTHERS.show();
-  // 과자 나라 가는 버튼 (지도 오른쪽 가운데)
-  board.querySelector('.map-wrap').insertAdjacentHTML('beforeend',CANDY.goBtn());$('#candyGo').addEventListener('click',CANDY.enter);
-  if(isAdmin()||P.revealed>0){board.querySelector('.map-wrap').insertAdjacentHTML('beforeend',`<button type="button" class="zone-go" id="zoneGo" aria-label="가 본 지역으로 바로 이동"><img src="${embedded(`img/voyage/${ZONE_ISL[VIEWZ]}.webp`)}" alt=""><span>지역 이동</span></button>`);$('#zoneGo').addEventListener('click',openZoneList)}
+  $('#candyGo').addEventListener('click',CANDY.enter);
   $('#rankBtn').addEventListener('click',()=>{NATIVE.buzz('tick');openRank()});
   $('#setBtn').addEventListener('click',()=>{NATIVE.buzz('tick');openSettings()});
-  $('#achBtn').addEventListener('click',()=>{NATIVE.buzz('tick');ACH.open()});ACH.dot();MAIL.mount();
+  ACH.dot();MAIL.mount();
   $('#profBtn').addEventListener('click',()=>{NATIVE.buzz('tick');openProfile()});
   $('#shopBtn').addEventListener('click',()=>{NATIVE.buzz('tick');openShop()});
   $('#hintChip').addEventListener('click',()=>{NATIVE.buzz('tick');openShop()});
   $('#heartChip').addEventListener('click',()=>{NATIVE.buzz('tick');openShop()});
+  $('#resumeBtn').addEventListener('click',()=>{NATIVE.buzz('ok');openRoundSheet(cr)});
   backpay();starBackpay();regenHints();updWalletUI();setTimeout(showBackpay,500);
-  board.querySelectorAll('.nd').forEach(btn=>btn.addEventListener('click',()=>{if(!btn.disabled){NATIVE.buzz('tick');const p=FX.center(btn);FX.burst(p.x,p.y,{count:14,speed:5,ringR:40});openRoundSheet(+btn.dataset.r)}}));
-  const rb=$('#resumeBtn');if(rb)rb.addEventListener('click',startStage);
-  if(!FX.RM)board.querySelectorAll('.peb.new').forEach(pb=>{const d=parseFloat(pb.style.getPropertyValue('--d'))||0;
-    setTimeout(()=>{if(!pb.isConnected)return;const q=pb.getBoundingClientRect();if(q.bottom<0||q.top>innerHeight)return;FX.burst(q.left+q.width/2,q.top+q.height/2,{count:7,speed:3,ringR:16});NATIVE.buzz('tick');SFX.play('pebble')},d*1000+300)});
+  board.querySelectorAll('.lv-c').forEach(btn=>btn.addEventListener('click',e=>{const od=e.target.closest('.oth-dot');if(od){e.stopPropagation();NATIVE.buzz('tick');OTHERS.list(+od.dataset.r);return}if(!btn.classList.contains('lock')){NATIVE.buzz('tick');const p=FX.center(btn);FX.burst(p.x,p.y,{count:14,speed:5,ringR:40});openRoundSheet(+btn.dataset.r)}}));
+  OTHERS.show();
   if(!RANK.nick()&&!RANK.account()&&!store.get('sekan-nick-skip',false))setTimeout(()=>{if(!inGame&&!$('#sheet'))openNick(true)},700);else if(RANK.enabled&&RANK.pending())RANK.submitQuiet()
-  const map=$('#map');
-  // 지금 라운드가 이 지역보다 뒤면 위쪽 선착장으로
-  const curY=()=>zoneOf(P.unlocked)>VIEWZ&&VIEWZ<ZONES.length-1?islTop(VIEWZ)-40:zoneOf(P.unlocked)<VIEWZ?islBot(VIEWZ)-MAP.PAD:mapY(P.unlocked);
-  const toCur=()=>{map.scrollTop=Math.max(0,curY()-map.clientHeight*(dockFocus?0.35:0.62))};
-  $('#toCur').addEventListener('click',()=>{map.scrollTo({top:Math.max(0,curY()-map.clientHeight*0.62),behavior:FX.RM?'auto':'smooth'})});
-  const hint=$('#toCur');
-  hint.textContent=zoneOf(P.unlocked)>VIEWZ?'↑ 선착장으로':'↓ 지금 라운드로';
-  const upd=()=>{const y=curY();hint.hidden=y>map.scrollTop&&y<map.scrollTop+map.clientHeight};
-  map.addEventListener('scroll',upd,{passive:true});
-  toCur();upd();requestAnimationFrame(()=>{toCur();upd();dockFocus=false});
-  const du=$('#dockUp'),dd=$('#dockDown');
-  if(du)du.addEventListener('click',()=>{
-    if(du.classList.contains('locked')){NATIVE.buzz('tick');const q=du.getBoundingClientRect();FX.text(dockMsg,q.left+q.width/2,q.top,{size:18,color:'#ffffff'});return}
-    NATIVE.buzz('ok');travel(VIEWZ,VIEWZ+1)});
-  if(dd)dd.addEventListener('click',()=>{NATIVE.buzz('ok');travel(VIEWZ,VIEWZ-1)});
-  // 새 지역에 처음 도착했을 때
-  if(arriveZ===VIEWZ){
-    arriveZ=-1;
+  const map=$('#map'),cell=board.querySelector(`.lv-c[data-r="${cr}"]`);
+  const toCur=()=>{if(cell)map.scrollTop=Math.max(0,map.scrollTop+cell.getBoundingClientRect().top-map.getBoundingClientRect().top-map.clientHeight*0.4)};
+  toCur();requestAnimationFrame(toCur);
+  // 새 지역이 열렸을 때 '○○ 오픈!' 안내
+  if(arriveZ>=0){
+    const oz=arriveZ;arriveZ=-1;
     setTimeout(()=>{const r=map.getBoundingClientRect();FX.confetti(70);NATIVE.buzz('win');SFX.play('open');
-      FX.text(`${ZONES[VIEWZ].name} 오픈!`,r.left+r.width/2,r.top+r.height*0.35,{size:34,color:'#ffd43b'});
-      const cp=CANDY.partFor(VIEWZ);if(cp)setTimeout(()=>(SFX.play('unlock'),FX.text)(`과자 나라 '${cp}'도 열렸어요!`,r.left+r.width/2,r.top+r.height*0.35+46,{size:20,color:'#ffb3c9'}),700)},250);
+      FX.text(`${ZONES[oz].name} 오픈!`,r.left+r.width/2,r.top+r.height*0.35,{size:34,color:'#ffd43b'});
+      const cp=CANDY.partFor(oz);if(cp)setTimeout(()=>(SFX.play('unlock'),FX.text)(`과자 나라 '${cp}'도 열렸어요!`,r.left+r.width/2,r.top+r.height*0.35+46,{size:20,color:'#ffb3c9'}),700)},250);
   }
   renderStats();
 }
@@ -3526,67 +3560,47 @@ const CANDY=(function(){
     const GEAR=UI('icoGear');
     const TROPHY=UI('icoTrophy');
     const h0=H();
-    let h=`<div class="map-wrap candy-wrap"><div class="map-bar"><button type="button" class="mb-prof" id="profBtn" aria-label="내 프로필">${profInner()}</button><span class="mb-sp"></span><span class="mb-chip coin" title="보유 코인">${ICON.coin}<b data-coins>${W().coins.toLocaleString()}</b></span><button type="button" class="mb-btn ic ach-btn" id="achBtn" aria-label="업적">${ICON.medal}<i class="dot"></i></button><button type="button" class="mb-btn ic" id="setBtn" aria-label="설정">${GEAR}</button></div>
-      <button type="button" class="candy-back" id="candyBack" aria-label="본 게임으로 돌아가기"><img src="${img('btnCookieBoat')}" alt=""><span>돌아가기</span></button>
-      <button type="button" class="candy-daily${todayDone()?' done':''}" id="candyDaily" aria-label="오늘의 퍼즐"><img src="${img('btnCandyShop')}" alt=""><span>오늘의 과자</span><i class="dot"></i></button>
-      <div class="map candy-map" id="map"><div class="map-inner" style="height:${h0}px;background-image:url('${img('candyFloor')}')">`;
-    h+=`<div class="cm-gate top" style="background-image:url('${img('candyGate')}')"></div><div class="cm-gate bot" style="background-image:url('${img('candyGate')}')"></div>`;
-    // 구간 안내 (10라운드마다)
-    for(let lo=1;lo<=MAXC;lo+=10){
-      const hi=lo+9,y=(yOf(hi)+yOf(Math.min(MAXC,hi+1)))/2-(hi===MAXC?STEP*.7:0),ax=hi===MAXC?xOf(hi):(xOf(hi)+xOf(hi+1))/2;
-      const p=partOf(lo),n1=roundN(lo),n2=roundN(hi);
-      h+=`<div class="tier cm-tier ${ax>50?'l':'r'}" style="top:${y}px"><b>${lo}–${hi}</b><small>${lo===p.lo?`${p.name} · `:''}${n1===n2?`${n1}×${n1}`:`${n1}×${n1}~${n2}×${n2}`}</small></div>`;
-    }
-    // 가장자리 장식 (구간마다 다른 과자)
-    const rr=rng(4242);
-    for(let y=PAD_TOP+120,i=0;y<h0-PAD_BOT;y+=330,i++){
-      const n=Math.max(1,Math.min(MAXC,MAXC-Math.round((y-PAD_TOP)/STEP))),pi=PART.indexOf(partOf(n)),set=DECO[pi];
-      const left=i%2===0,w=74+Math.round(rr()*26);
-      h+=`<img class="cm-deco" src="${img(set[i%set.length])}" alt="" style="top:${y}px;${left?'left':'right'}:${(1+rr()*3).toFixed(1)}%;width:${w}px">`;
-    }
-    // 발판 (깬 라운드에서 다음 라운드까지)
-    let k=0;
-    for(let n=1;n<Math.min(MAXC,cur);n++){
-      const x1=xOf(n),y1=yOf(n),x2=xOf(n+1),y2=yOf(n+1);
-      for(const t of [.34,.5,.66]){
-        const x=x1+(x2-x1)*t+Math.sin(t*Math.PI)*(n%2?3:-3),y=y1+(y2-y1)*t;
-        h+=`<img class="cm-pad" src="${img(PADS[(k++)%PADS.length])}" alt="" style="left:${x.toFixed(2)}%;top:${y.toFixed(1)}px">`;
-      }
-    }
-    // 아직 안 열린 구간 앞 안내판
-    for(const p of PART)if(!partOpen(p)){
-      const y=(yOf(p.lo)+yOf(p.lo-1))/2;
-      h+=`<div class="cm-lock" style="top:${y}px">${LOCK}<b>${p.name}</b><small>본 게임에서 ${eulName(ZONES[p.z].name)} 열면 열려요</small></div>`;break;
-    }
-    // 라운드 칸
-    for(let n=MAXC;n>=1;n--){
-      const rec=c.rounds[n],open=n<=top,N=roundN(n);
-      const cls=rec?'clear':n===cur&&open?'next':open?'adm':'lock';
-      const label=rec?`과자 라운드 ${n}, 별 ${rec.stars}개`:open?`과자 라운드 ${n} 도전`:`과자 라운드 ${n} 잠김`;
-      h+=`<div class="node ${cls}${n===MAXC?' final':''}" style="left:${xOf(n)}%;top:${yOf(n)}px;--c:${ZODIAC.COLORS[ZODIAC.idx(n)]}">${rec?starRow(rec.stars||1):''}
-        <button type="button" class="nd" data-c="${n}" ${open?'':'disabled'} aria-label="${label}">${ZODIAC.face(ZODIAC.idx(n))}<span class="num">${n}</span>${open||rec?'':`<i class="lk">${LOCK}</i>`}</button>
-        ${cls==='next'?`${mePin()}<span class="tag">도전 · ${N}×${N}</span>`:n===MAXC&&!rec?'<span class="tag">FINAL</span>':''}</div>`;
-    }
-    h+=`</div></div><div class="map-hint"><button type="button" id="toCur">↓ 지금 라운드로</button></div>
-      <div class="map-foot"><div class="mf-chips"><button type="button" class="mb-chip heart-chip cookie-chip" id="cookieChip" aria-label="보유 쿠키 하트">${cookieIco(false)}<b data-cookies>${c.hearts}</b><small>/${CK_MAX}</small><em data-cookie-next>${nextTxt(false)}</em></button><button type="button" class="mb-chip hint-chip" id="hintChip" aria-label="보유 힌트">${ICON.bulb}<b data-hints>${W().hints}</b><small>/${HINT_MAX}</small></button></div><span class="mb-sp"></span>
-      <button type="button" class="mb-btn shop" id="shopBtn">${ICON.cart}<span>상점</span></button><button type="button" class="mb-btn" id="rankBtn">${TROPHY}<span>랭킹</span></button></div></div>`;
+    // 8.0 번호 칸 화면 (본 게임과 같은 구성, 칸에는 과자 그림)
+    const ccr=Math.min(cur,top||1),pc=partOf(ccr),pcN=roundN(ccr);
+    let h=`<div class="map-wrap lv candy-lv" style="--lvbg:#ffe3ef"><div class="lv-bar"><button type="button" class="mb-prof" id="profBtn" aria-label="내 프로필">${profInner()}<i class="dot"></i></button><span class="mb-sp"></span>
+      <span class="mb-chip coin" title="보유 코인">${ICON.coin}<b data-coins>${W().coins.toLocaleString()}</b></span>
+      <button type="button" class="mb-chip heart-chip cookie-chip" id="cookieChip" aria-label="보유 쿠키 하트">${cookieIco(false)}<b data-cookies>${c.hearts}</b><em data-cookie-next>${nextTxt(false)}</em></button>
+      <button type="button" class="mb-chip hint-chip" id="hintChip" aria-label="보유 힌트">${ICON.bulb}<b data-hints>${W().hints}</b></button>
+      <span class="mb-sp"></span><button type="button" class="mb-btn ic" id="setBtn" aria-label="설정">${GEAR}</button><span id="achBtn" hidden></span></div>
+      <button type="button" class="lv-cont cd-cont" id="cdResume"><span class="lv-cf cd-cf"><img src="${img(TILES[(ccr-1)%TILES.length])}" alt=""></span><span class="lv-ct"><b>라운드 ${ccr} 이어하기</b><small>과자 나라 · ${pc.name}${pcN?` · ${pcN}×${pcN}`:''}</small></span><span class="lv-play" aria-hidden="true">▶</span></button>
+      <div class="map lv-list cd-list" id="map">`;
+    let lockShown=false;
+    PART.forEach((p,pi)=>{
+      const okp=partOpen(p);if(!okp&&lockShown)return;
+      const n1=roundN(p.lo),n2=roundN(p.hi),have=(()=>{let s=0;for(let n=p.lo;n<=p.hi;n++){const r=c.rounds[n];if(r)s+=(r.stars||1)}return s})();
+      h+=`<section class="lv-zone${okp?'':' locked'}"><div class="lv-ban" style="background-image:url('${img('candyBg')}');filter:hue-rotate(${pi*38}deg)${okp?'':' grayscale(.8)'}"><div><b>${p.name}</b><span>${okp?`${p.lo}~${p.hi} · ${n1===n2?`${n1}×${n1}`:`${n1}×${n1}~${n2}×${n2}`} · ★ ${have} / ${(p.hi-p.lo+1)*3}`:`${LOCK} 본 게임에서 ${eulName(ZONES[p.z].name)} 열면 열려요`}</span></div></div>`;
+      if(okp){h+='<div class="lv-grid">';
+        for(let n=p.lo;n<=p.hi;n++){
+          const rec=c.rounds[n],open=n<=top,isCur=n===cur&&open&&!rec;
+          const cls=rec?'clear':isCur?'next':open?'adm':'lock';
+          h+=`<button type="button" class="lv-c ${cls}${isCur?' cur':''}" data-c="${n}" ${open?'':'aria-disabled="true"'} aria-label="${rec?`과자 라운드 ${n}, 별 ${rec.stars}개`:open?`과자 라운드 ${n} 도전`:`과자 라운드 ${n} 잠김`}">${isCur?mePin():''}<span class="lv-f cd-f"><img src="${img(TILES[(n-1)%TILES.length])}" alt=""></span>${open?'':`<i class="lv-lk">${LOCK}</i>`}<b class="lv-n">${n}</b>${rec?starRow(rec.stars||1):''}</button>`;
+        }
+        h+='</div>'}
+      else lockShown=true;
+      h+='</section>';
+    });
+    h+=`</div><div class="lv-foot"><div class="lv-mid"><button type="button" class="lv-side cd-puz" id="candyBack" aria-label="퍼즐 나라(본 게임)로 가기"><span class="lv-sf">${ZODIAC.face(0)}</span><span>퍼즐 나라</span></button><button type="button" class="lv-side cd-day${todayDone()?' done':''}" id="candyDaily" aria-label="오늘의 퍼즐"><img src="${img('btnCandyShop')}" alt=""><span>오늘의 과자</span><i class="dot"></i></button></div>
+      <div class="lv-bot"><button type="button" class="mb-btn shop" id="shopBtn">${ICON.cart}<span>상점</span></button><button type="button" class="mb-btn" id="rankBtn">${TROPHY}<span>랭킹</span></button></div></div></div>`;
     const board=$('#board');board.innerHTML=h;
     $('#candyBack').addEventListener('click',leave);
     $('#candyDaily').addEventListener('click',()=>{NATIVE.buzz('tick');openDaily()});
     $('#rankBtn').addEventListener('click',()=>{NATIVE.buzz('tick');openRank()});
     $('#setBtn').addEventListener('click',()=>{NATIVE.buzz('tick');openSettings()});
-    $('#achBtn').addEventListener('click',()=>{NATIVE.buzz('tick');ACH.open('과자')});ACH.dot();MAIL.mount();
+    ACH.dot();MAIL.mount();
     $('#profBtn').addEventListener('click',()=>{NATIVE.buzz('tick');openProfile()});
     $('#shopBtn').addEventListener('click',()=>{NATIVE.buzz('tick');shop()});
     $('#cookieChip').addEventListener('click',()=>{NATIVE.buzz('tick');shop()});
     $('#hintChip').addEventListener('click',()=>{NATIVE.buzz('tick');shop()});
-    board.querySelectorAll('.nd[data-c]').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;NATIVE.buzz('tick');const p=FX.center(b);FX.burst(p.x,p.y,{count:14,speed:5,ringR:40});roundSheet(+b.dataset.c)}));
-    const map=$('#map'),curY=yOf(cur);
-    const toCur=sm=>map.scrollTo({top:Math.max(0,curY-map.clientHeight*.6),behavior:sm&&!FX.RM?'smooth':'auto'});
-    $('#toCur').addEventListener('click',()=>toCur(true));
-    const hint=$('#toCur'),upd=()=>{hint.hidden=curY>map.scrollTop&&curY<map.scrollTop+map.clientHeight};
-    map.addEventListener('scroll',upd,{passive:true});
-    toCur(false);upd();requestAnimationFrame(()=>{toCur(false);upd()});
+    $('#cdResume').addEventListener('click',()=>{NATIVE.buzz('ok');roundSheet(ccr)});
+    board.querySelectorAll('.lv-c[data-c]').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('lock'))return;NATIVE.buzz('tick');const p=FX.center(b);FX.burst(p.x,p.y,{count:14,speed:5,ringR:40});roundSheet(+b.dataset.c)}));
+    const map=$('#map'),cell=board.querySelector(`.lv-c[data-c="${ccr}"]`);
+    const toCur=()=>{if(cell)map.scrollTop=Math.max(0,map.scrollTop+cell.getBoundingClientRect().top-map.getBoundingClientRect().top-map.clientHeight*.4)};
+    toCur();requestAnimationFrame(toCur);
     updWalletUI();ui();
     if(first)setTimeout(()=>{const r=map.getBoundingClientRect();FX.confetti(40);FX.text('과자 나라',r.left+r.width/2,r.top+r.height*.32,{size:34,color:'#ff8fb1'})},200);
   }
@@ -3597,7 +3611,7 @@ const CANDY=(function(){
     const sh=openSheet(`<div class="eyebrow">과자 나라 · 라운드 ${n}</div><h3>${N}×${N} 과자 판</h3>
       <div class="cd-rule"><span class="cd-rf">${ZODIAC.face(ZODIAC.idx(n))}</span><p>가로줄·세로줄·과자 구역마다 <b>친구 한 명</b>씩 앉혀요. 친구끼리는 옆이나 대각선으로 <b>붙으면 안 돼요</b>.</p></div>
       ${rec?`<p class="lead">최고 기록 · ${'★'.repeat(rec.stars||1)}${'☆'.repeat(3-(rec.stars||1))} · ${fmtTime(rec.time||0)}</p>`:''}
-      ${adm?'':`<div class="rs-heart">${cookieIco(false)}<span>쿠키 하트 1개를 걸고 도전해요<br><small>${rec?'이미 깬 라운드라 다시 하면 쿠키 1개를 써요':`깨면 그대로, 실수 ${CMISS}번이면 1개 줄어요`} · 남은 쿠키 <b data-cookies>${C().hearts}</b>개</small></span></div>`}
+      ${adm?'':`<div class="rs-heart">${cookieIco(false)}<span>쿠키 하트 <b data-cookies>${C().hearts}</b>개<br><small>실수 ${CMISS}번으로 실패하면 1개 줄어요</small></span></div>`}
       <div class="row"><button class="btn" id="crNo" type="button">닫기</button><button class="btn primary" id="crGo" type="button">도전!</button></div>`);
     sh.querySelector('#crNo').addEventListener('click',closeSheet);
     sh.querySelector('#crGo').addEventListener('click',()=>{closeSheet();start(n)});
@@ -3625,8 +3639,7 @@ const CANDY=(function(){
     }
     if(!code){openSheet('<h3>문제를 불러오지 못했어요</h3><p class="lead">새로고침한 뒤 다시 해 주세요.</p><div class="row"><button class="btn primary" type="button" onclick="this.closest(\'.sheet\').remove()">닫기</button></div>');return}
     const pz=decode(code),N=pz.N;
-    const held=!daily&&!adm;
-    if(held){const c=C();if(c.hearts>=cap())c.heartAt=Date.now();c.hearts--;walletChanged()}
+    const held=false;   // 8.0: 쿠키 하트는 시작할 때 걸지 않고 실패했을 때만 1개 줄어든다
     const r=rng((daily?dayIdx(new Date()):n)*977+13),map=shuffle(r,TILES.map((_,i)=>i)).slice(0,N);
     G={n,daily:!!daily,N,reg:pz.reg,sol:pz.sol,map,cell:new Array(N*N).fill(0),miss:0,hints:0,held,title,friend:r()*12|0,seatOrder:[]};
     inGame=true;paused=false;stageToken++;
@@ -3782,7 +3795,7 @@ const CANDY=(function(){
         <dl class="cd-dl"><dt>걸린 시간</dt><dd>${fmtTime(secs)}</dd><dt>실수 · 힌트</dt><dd>${g.miss} · ${g.hints}</dd>${rows}<dt>받은 코인</dt><dd class="coin-dd">${ICON.coin}${coin?`+${coin}`:'0'}</dd></dl>
         <div class="mbtns">${next?`<button class="btn primary" id="cdNext" type="button">라운드 ${next} 도전</button>`:''}<div class="mrow"><button class="btn" id="cdRe" type="button">↻ 재도전</button><button class="btn" id="cdMap" type="button">과자 마을로</button></div></div></div>`);
       sh.classList.add('cdsheet');
-      if(coin>0&&ADS.can('double')){sh.querySelector('.mbtns').insertAdjacentHTML('afterbegin',`<button class="btn adbtn" id="cdAd" type="button">▶ 광고 보고 코인 2배 (+${coin})</button>`);
+      if(false&&coin>0&&ADS.can('double')){   // 8.0: 코인 2배 광고 없앰sh.querySelector('.mbtns').insertAdjacentHTML('afterbegin',`<button class="btn adbtn" id="cdAd" type="button">▶ 광고 보고 코인 2배 (+${coin})</button>`);
         const ab=sh.querySelector('#cdAd');ab.addEventListener('click',async()=>{ab.disabled=true;if(await ADS.show('double')){W().coins+=coin;walletChanged();ab.remove();ADS.say(`코인 +${coin}`)}else ab.disabled=false})}
       G=null;
       const toMap=()=>{closeSheet();showMap()};
@@ -3796,7 +3809,7 @@ const CANDY=(function(){
   function fail(){
     if(!running)return;
     elapsedFrozen=performance.now()-t0;running=false;
-    const g=G,lost=g.held,adOk=ADS.can('cont')&&!g.adc;g.held=false;G=null;saveP();
+    const g=G,lost=!g.daily&&!isAdmin()&&(()=>{const c=C();if(c.hearts<=0)return false;if(c.hearts>=CK_MAX)c.heartAt=Date.now();c.hearts--;walletChanged();return true})(),adOk=false;g.held=false;G=null;saveP();   // 8.0: 실패할 때만 쿠키 1개, 이어하기 광고 없앰
     setTimeout(()=>{
       NATIVE.buzz('bad');SFX.play('fail');
       const sh=openSheet(`<div class="fail"><div class="fail-heart">${cookieIco(true,'big')}</div><h3>실패!</h3>
@@ -4140,6 +4153,11 @@ const OTHERS=(function(){
   }
   function byRound(){const m={};(list||[]).forEach(r=>{const n=curOf(r);(m[n]=m[n]||[]).push(r)});return m}
   function paint(){
+    const lv=document.querySelector('#map.lv-list:not(.cd-list)');
+    if(lv&&!inGame){lv.querySelectorAll('.oth-dot').forEach(e=>e.remove());const m=byRound();
+      for(const k in m){const c=lv.querySelector(`.lv-c[data-r="${k}"]`);if(!c)continue;const ps=m[k].slice().sort((a,b)=>(b.stars|0)-(a.stars|0)),p=ps[0];
+        c.insertAdjacentHTML('beforeend',`<span class="oth-dot" data-r="${k}" style="--oc:${ZODIAC.COLORS[avOf(p)]}" aria-label="라운드 ${k}에 있는 친구 ${ps.length}명">${ZODIAC.face(avOf(p))}${ps.length>1?`<b>${ps.length}</b>`:''}</span>`)}
+      return}
     const inner=document.querySelector('#map .map-inner');if(!inner||inGame)return;
     inner.querySelectorAll('.others').forEach(e=>e.remove());
     const m=byRound(),z=VIEWZ;let h='';
@@ -4161,6 +4179,7 @@ const OTHERS=(function(){
   }
   return {
     show(){if(list)paint();load().then(()=>paint())},
+    list(n){openList(n)},
     reset(){list=null;at=0}
   };
 })();
@@ -4209,7 +4228,7 @@ const ACH=(function(){
     const w=W();w.coins+=coins;w.hints+=hints;A().got[a.id]=r;walletChanged();
     return {coins,hints,label:tierLabel(a,r-1),title:a.titles?a.titles[r-1]:''};
   }
-  function dot(){const b=document.getElementById('achBtn');if(b)b.classList.toggle('has',ready()>0)}
+  function dot(){const on=ready()>0;['achBtn','profBtn'].forEach(id=>{const b=document.getElementById(id);if(b)b.classList.toggle('has',on)})}
   function rowHTML(a){
     const g=got(a),r=reached(a),n=a.tiers.length,done=g>=n,can=r>g;
     const i=can?g:Math.min(g,n-1),target=a.tiers[i],v=a.val(),mx=a.max?a.max():Infinity,lock=!can&&!done&&target>mx;
@@ -4325,7 +4344,7 @@ const ICON={medal:UI('icoMedal','ico'),heart:UI('icoHeart','ico'),coin:UI('icoCo
 const HINT_MAX=5,HINT_EVERY=30*60*1000,HINT_PRICE=200,CLEAR_COIN=50,HINT_START=5;
 // 라운드 클리어 코인(6.6~): 별 1개 10 · 2개 20 · 3개 40. 같은 라운드는 받은 만큼 빼고 차액만 (cs = 코인을 받은 별 수)
 const STAR_COIN=[0,10,20,40];
-// 하트: 라운드를 시작할 때 1개를 걸고, 깨면 돌려받는다. 실수 MISS_MAX번(틀린그림·로직)이나 그만두면 잃는다.
+// 하트(8.0~): 시작할 때 걸지 않고, 실수 MISS_MAX번(틀린그림·로직)으로 실패했을 때만 1개 잃는다. 0개면 시작 못 함.
 const HEART_MAX=5,HEART_EVERY=10*60*1000,HEART_PRICE=100,MISS_MAX=5;
 // 실수 방패(6.6~): 실수가 MISS_MAX번째가 되면 자동으로 1개 쓰고 실수 4로 되돌려 계속한다. 본 게임·과자 나라 공통.
 const SHIELD_MAX=5,SHIELD_PRICE=200,SHIELD_ICO='<span class="shield-ico" aria-hidden="true">🛡️</span>';
@@ -4734,7 +4753,7 @@ function openRoundSheet(n){
     ${isMirror(n)?`<p class="rs-chal"><b>⇄ 도전 라운드</b> 비교 그림이 좌우로 뒤집혀 있어요. 처음 깨면 보너스 ${CHAL_BONUS}코인!</p>`:''}
     ${isRotate(n)?`<p class="rs-chal"><b>⟳ 도전 라운드</b> 조각이 돌아가 있어요. 고른 조각을 한 번 더 누르면 돌아가요. 처음 깨면 보너스 ${CHAL_BONUS}코인!</p>`:''}
     ${recHtml}
-    ${isAdmin()?'':`<p class="rs-heart">${ICON.heart}<span>${resumeHere?'하트 1개를 걸고 하던 판이에요':`하트 1개를 걸고 시작해요 · 지금 <b data-hearts>${W().hearts}</b>개`}<br><small>${rec?'이미 깬 라운드라 다시 하면 하트 1개를 써요':t===2?'깨면 그대로, 중간에 그만두면 1개 줄어요':`깨면 그대로, 실수 ${MISS_MAX}번이거나 그만두면 1개 줄어요`}</small></span></p>`}
+    ${isAdmin()?'':`<p class="rs-heart">${ICON.heart}<span>하트 <b data-hearts>${W().hearts}</b>개<br><small>${t===2?'퍼즐은 하트가 줄지 않아요':`실수 ${MISS_MAX}번으로 실패하면 1개 줄어요`}</small></span></p>`}
     ${(!isAdmin()&&t!==2&&W().shields>0)?`<p class="rs-shield">${SHIELD_ICO}<span>방패 <b>${W().shields}</b>개 · 실수 ${MISS_MAX}번째에 자동으로 막아 줘요</span></p>`:''}
     <div class="row"><button class="btn" type="button" id="rsNo">닫기</button><button class="btn primary rs-go" type="button" id="rsGo">${resumeHere?'이어하기':'라운드 시작'}</button></div></div>`);
   sh.classList.add('rsheet');
@@ -5054,6 +5073,7 @@ function openAvatar(){
 
 /* ---------- 패치 노트 (운영진만 봄) — 패치 번호를 올릴 때 맨 위에 한 줄 추가 ---------- */
 const PATCH_NOTES=[
+  ['8.0','2026-12-02','화면이 단순해졌어요',['지도가 라운드 번호 칸으로 바뀌었어요. 가운데 큰 "이어하기" 버튼으로 바로 이어서 할 수 있어요','지역 마지막 라운드를 깨면 다음 지역이 바로 열려요 (별 70% 조건·배 이동 장면 없음)','하트는 시작할 때 쓰지 않고, 실패했을 때만 1개 줄어요 (과자 나라 쿠키 하트도 같아요)','업적·꾸미기는 프로필을 누르면 있어요','과자 나라도 같은 화면이 되었고, "퍼즐 나라" 버튼으로 본 게임에 돌아가요','실패 후 이어하기·코인 2배 광고는 없어졌어요']],
   ['7.9','2026-11-24','랭킹 이름이 더 잘 보여요',['랭킹 목록에서 클리어 횟수·평균 시간 줄을 없애고 닉네임이 더 길게 보이도록 했어요','맨 위 "내 순위" 카드에서도 닉네임이 잘리지 않게 했어요']],
   ['7.8','2026-11-24','실제 광고 연결',['구글 플레이 앱의 광고가 실제 광고로 바뀌었어요 (하트·힌트·이어하기·코인 2배, 직접 버튼을 눌러 볼 때만 나와요)']],
   ['7.7','2026-11-24','구글 로그인 필수·기존 아이디 연동·광고 연결 고침',['이제 구글 계정으로 로그인해야 게임을 시작할 수 있어요','로그인 없이 하기 버튼을 없앴어요','예전 아이디로 하던 사람은 구글로 로그인한 뒤 기록을 옮겨 올 수 있어요 (옮긴 뒤 기존 아이디는 로그인 불가)','닉네임이 로그아웃·기기를 바꿔도 그대로 유지돼요','구글 플레이 앱에서 광고 버튼을 눌러도 광고가 안 나오던 문제를 고쳤어요']],
