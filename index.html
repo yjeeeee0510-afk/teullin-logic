@@ -1368,6 +1368,8 @@ body.candy-play #board{flex-direction:column}
 @keyframes meBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
 @media (prefers-reduced-motion:reduce){.me-pin{animation:none}}
 
+/* ===== 8.2 강제 업데이트 창(다른 창·시작 화면보다 위) ===== */
+.sheet.updforce{z-index:95}
 /* ===== 8.1 출석 창 ===== */
 .att{text-align:center}.att-ico{display:flex;justify-content:center}.att-ico .ico{width:64px;height:64px}
 .pf-trial{width:100%;margin-top:8px}
@@ -1463,7 +1465,7 @@ window.addEventListener('error',function(e){var w=document.getElementById('intro
     <p class="intro-warn" id="introWarn">게임이 아직 실행되지 않았어요. 미리보기 화면(파일 앱·카카오톡 등)에서는 게임이 동작하지 않으니 Safari나 Chrome 브라우저로 열어 주세요.</p>
   </div>
   <span class="intro-made" id="introMade">Made by 중독 게임사</span>
-  <span class="intro-ver" id="introVer" aria-label="패치 버전">패치 8.1</span>
+  <span class="intro-ver" id="introVer" aria-label="패치 버전">패치 8.2</span>
 </div>
 <div class="wrap">
   <header class="top">
@@ -3451,7 +3453,8 @@ $('#gmMenu').addEventListener('click',openPause);
 
 $('#menuBtn').addEventListener('click',showMenu);
 // 안드로이드 뒤로 버튼: 창 닫기 → 게임 중이면 일시정지 메뉴 → 지도에선 앱 내리기
-window.__sekanBack=()=>{if(document.querySelector('#pfScreen.other')){pfClose();return true}if($('#sheet')){closeSheet();if(paused)resumeGame();return true}if(window.__pfBack&&window.__pfBack())return true;if(inGame){const b=$('#gmMenu');if(b&&!b.hidden&&b.offsetParent){b.click();return true}showMenu();return true}return false};
+window.__sekanBack=()=>{if(document.getElementById('updForce'))return true;   // 8.2 강제 업데이트 창은 뒤로 버튼으로 닫히지 않음
+  if(document.querySelector('#pfScreen.other')){pfClose();return true}if($('#sheet')){closeSheet();if(paused)resumeGame();return true}if(window.__pfBack&&window.__pfBack())return true;if(inGame){const b=$('#gmMenu');if(b&&!b.hidden&&b.offsetParent){b.click();return true}showMenu();return true}return false};
 
 let armed=false,armT;
 $('#resetBtn').addEventListener('click',()=>{
@@ -4535,6 +4538,22 @@ const UPD=(function(){
     try{const r=await fetch(BASE+'version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return null;info=await r.json()}catch(e){return null}
     return info&&+info.code>mine?info:null;
   }
+  // 8.2 강제 업데이트(D-028): version.json의 최소 버전(min: 직접 받는 APK, minPlay: 플레이 앱)보다 낮으면 닫을 수 없는 창
+  const PLAY_URL='https://play.google.com/store/apps/details?id=com.jungdok.teullinlogic';
+  const needForce=i=>!!i&&mine>0&&mine<(+(window.__PLAY_STORE?i.minPlay:i.min)||0);
+  function force(i){
+    if(document.getElementById('updForce'))return;
+    const play=!!window.__PLAY_STORE,el=document.createElement('div');
+    el.id='updForce';el.className='sheet updsheet updforce';
+    el.innerHTML=`<div class="card" role="dialog" aria-modal="true"><div class="eyebrow">업데이트</div><h3>업데이트가 필요해요</h3>
+      <p class="lead">새 버전(패치 ${esc(i.version||'')})으로 업데이트해야 계속할 수 있어요.<br>게임 기록은 그대로 남아요.</p>
+      <div class="upd-prog" hidden><div class="upd-bar"><i></i></div><p class="upd-msg">받는 중…</p></div>
+      <p class="pause-how">${play?'<b>스토어로 가기</b>를 눌러 Play 스토어에서 <b>업데이트</b>를 눌러 주세요.':'설치 화면이 뜨면 <b>업데이트</b>를 눌러 주세요.'}</p>
+      <div class="row"><button class="btn primary" type="button" id="updGo">${play?'스토어로 가기':'받기'}</button></div></div>`;
+    document.body.appendChild(el);
+    el.querySelector('#updGo').addEventListener('click',()=>{if(play){location.href=PLAY_URL}else go(i,el)});
+  }
+  async function forceCheck(){try{await fetchInfo()}catch(e){}if(needForce(info))force(info);return needForce(info)}
   function notes(i){return (i.notes||[]).slice(0,4).map(n=>`<li>${esc(n)}</li>`).join('')}
   function show(i){
     const sh=openSheet(`<div class="eyebrow">업데이트</div><h3>새 버전이 나왔어요!</h3>
@@ -4564,6 +4583,7 @@ const UPD=(function(){
   // 앱을 켜면 한 번 확인 → 시작 화면에서 바로 안내(다른 창이 열려 있으면 그것만 기다림)
   async function auto(){
     const i=await fetchInfo();if(!i)return;
+    if(needForce(i)){force(i);return}
     if(store.get('sekan-upd-skip')===i.code+'@'+new Date().toDateString())return;
     let n=0;const t=setInterval(()=>{if(++n>900){clearInterval(t);return}
       if(document.getElementById('sheet'))return;   // 로그인 등 다른 창이 열려 있으면 대기
@@ -4577,7 +4597,9 @@ const UPD=(function(){
       <p class="lead">${info?`지금 앱이 가장 새 버전(패치 ${esc(info.version)})이에요.`:'인터넷 연결을 확인하고 다시 해 주세요.'}</p>
       <div class="row"><button class="btn primary" type="button" id="updOk">확인</button></div>`).querySelector('#updOk').addEventListener('click',closeSheet);
   }
-  if(NATIVE.native&&!window.__PLAY_STORE)setTimeout(auto,1500);  // 구글 플레이 판은 자체 업데이트 안내 안 함
+  if(NATIVE.native&&!window.__PLAY_STORE)setTimeout(auto,1500);  // 구글 플레이 판은 자체 업데이트 안내 안 함(강제 업데이트만 확인)
+  if(NATIVE.native&&window.__PLAY_STORE)setTimeout(forceCheck,1500);
+  {let last=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NATIVE.native&&Date.now()-last>30*60000){last=Date.now();forceCheck()}})}   // 오래 켜 둔 앱도 30분마다 다시 확인
   return {manual,on:()=>NATIVE.native&&NATIVE.platform==='android'&&!window.__PLAY_STORE};
 })();
 function backToIntro(){paused=false;closeSheet();const el=$('#intro');el.hidden=false;el.classList.remove('out')}
@@ -5092,6 +5114,7 @@ function openAvatar(){
 
 /* ---------- 패치 노트 (운영진만 봄) — 패치 번호를 올릴 때 맨 위에 한 줄 추가 ---------- */
 const PATCH_NOTES=[
+  ['8.2','2026-12-02','꼭 필요한 업데이트 안내',['꼭 필요한 업데이트가 나오면 앱을 켤 때 업데이트 창이 떠요 (업데이트해야 계속할 수 있어요, 게임 기록은 그대로)']],
   ['8.1','2026-12-02','출석 코인과 새 광고',['하루 첫 접속 때 출석 코인 20개를 받아요 (구글 플레이 앱에서는 광고를 보면 40개)','상점에서 광고를 보고 방패를 받을 수 있어요 (하루 2번, 구글 플레이 앱)','꾸미기에서 광고를 보고 아직 안 산 꾸미기를 오늘 하루 써 볼 수 있어요 (구글 플레이 앱)','오늘의 과자를 처음 완성하면 광고를 보고 보너스 50코인 (구글 플레이 앱)','구글 플레이 앱: 라운드 화면 아래 띠 광고, 클리어 5번에 한 번 전면 광고 (처음 30라운드 제외)']],
   ['8.0','2026-12-02','화면이 단순해졌어요',['지도가 라운드 번호 칸으로 바뀌었어요. 가운데 큰 "이어하기" 버튼으로 바로 이어서 할 수 있어요','지역 마지막 라운드를 깨면 다음 지역이 바로 열려요 (별 70% 조건·배 이동 장면 없음)','하트는 시작할 때 쓰지 않고, 실패했을 때만 1개 줄어요 (과자 나라 쿠키 하트도 같아요)','업적·꾸미기는 프로필을 누르면 있어요','과자 나라도 같은 화면이 되었고, "퍼즐 나라" 버튼으로 본 게임에 돌아가요','실패 후 이어하기·코인 2배 광고는 없어졌어요']],
   ['7.9','2026-11-24','랭킹 이름이 더 잘 보여요',['랭킹 목록에서 클리어 횟수·평균 시간 줄을 없애고 닉네임이 더 길게 보이도록 했어요','맨 위 "내 순위" 카드에서도 닉네임이 잘리지 않게 했어요']],

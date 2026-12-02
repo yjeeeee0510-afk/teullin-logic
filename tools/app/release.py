@@ -56,6 +56,12 @@ else:
     dst = os.path.join(ROOT, 'download', 'teullinlogic.apk'); shutil.copy(apk, dst)
     size = f'{os.path.getsize(dst) / 1048576:.1f}MB'
     info = {'version': ver, 'code': code, 'size': size, 'date': date, 'title': title, 'notes': notes, 'apk': 'download/teullinlogic.apk'}
+    # 8.2 강제 업데이트(D-028): 최소 버전 min(직접 받는 APK)·minPlay(플레이 앱)은 손으로 올린 값을 그대로 둔다
+    try:
+        old_info = json.load(open(os.path.join(ROOT, 'version.json'), encoding='utf-8'))
+    except Exception:
+        old_info = {}
+    info['min'] = int(old_info.get('min', 0)); info['minPlay'] = int(old_info.get('minPlay', 0))
     json.dump(info, open(os.path.join(ROOT, 'version.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # download.html 기본 글자(파일을 못 읽을 때 보임)도 맞춤
     p = os.path.join(ROOT, 'download.html'); d = open(p, encoding='utf-8').read()

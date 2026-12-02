@@ -11,5 +11,7 @@
   "오늘의 과자를 처음 완성하면 광고를 보고 보너스 50코인 (구글 플레이 앱)",
   "구글 플레이 앱: 라운드 화면 아래 띠 광고, 클리어 5번에 한 번 전면 광고 (처음 30라운드 제외)"
  ],
- "apk": "download/teullinlogic.apk"
+ "apk": "download/teullinlogic.apk",
+ "min": 0,
+ "minPlay": 0
 }
