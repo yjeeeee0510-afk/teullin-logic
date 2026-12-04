@@ -2642,8 +2642,21 @@ function bindLogic(){
   let pend=null,pinch=null;
   el.addEventListener('contextmenu',e=>e.preventDefault());
   // 한 손가락: 칸을 누르면 강조만 하고 아주 잠깐 기다렸다가 칠함 → 그 사이 두 번째 손가락이 오면 확대·이동으로 바꾸고 칠하지 않음(오답 없음)
+  // 8.2: 끌기는 처음 움직인 방향(가로/세로) 한 줄로 고정하고, 손가락이 건너뛴 칸까지 사이를 모두 칠함
+  let anc=null,axis=null,reach=0;
   const start=()=>{if(!pend)return;const {c,tool}=pend;pend=null;if(!running)return;
-    const cur=logic.g[+c.dataset.y][+c.dataset.x];paint=cur===tool?0:tool;dragging=true;applyAt(c)};
+    const cur=logic.g[+c.dataset.y][+c.dataset.x];paint=cur===tool?0:tool;dragging=true;anc={x:+c.dataset.x,y:+c.dataset.y};axis=null;reach=0;applyAt(c)};
+  const lineTo=c=>{
+    if(!anc||!c)return;const cx=+c.dataset.x,cy=+c.dataset.y;
+    if(!axis){if(cx===anc.x&&cy===anc.y)return;axis=Math.abs(cx-anc.x)>=Math.abs(cy-anc.y)?'x':'y'}
+    const to=axis==='x'?cx-anc.x:cy-anc.y;if(to===0)return;
+    const dir=Math.sign(to);
+    if(Math.sign(reach)!==dir)reach=0;   // 반대쪽으로 가면 그쪽으로 새로 칠함
+    for(let k=reach+dir;dragging&&Math.abs(k)<=Math.abs(to);k+=dir){
+      const x=axis==='x'?anc.x+k:anc.x,y=axis==='y'?anc.y+k:anc.y,e=cellEl(x,y);
+      if(e){logicFocus(x,y);applyAt(e)}reach=k;
+    }
+  };
   wrap.addEventListener('pointerdown',e=>{
     pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pts.size>=2){   // 두 손가락 → 판 밀기(이동)만, 확대(줌) 없음
@@ -2666,8 +2679,7 @@ function bindLogic(){
     const t=document.elementFromPoint(e.clientX,e.clientY),c=t&&t.closest&&t.closest('#nono .cell');
     if(pend&&c&&c!==pend.c){clearTimeout(pend.t);start()}   // 끌기 시작하면 바로 칠하기
     if(!dragging)return;
-    if(c)logicFocus(+c.dataset.x,+c.dataset.y);
-    applyAt(t);
+    lineTo(c);
   },{passive:false});
   const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pend&&pts.size===0){clearTimeout(pend.t);start()}};
   wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(pend){clearTimeout(pend.t);pend=null}});
@@ -5114,7 +5126,7 @@ function openAvatar(){
 
 /* ---------- 패치 노트 (운영진만 봄) — 패치 번호를 올릴 때 맨 위에 한 줄 추가 ---------- */
 const PATCH_NOTES=[
-  ['8.2','2026-12-02','꼭 필요한 업데이트 안내',['꼭 필요한 업데이트가 나오면 앱을 켤 때 업데이트 창이 떠요 (업데이트해야 계속할 수 있어요, 게임 기록은 그대로)']],
+  ['8.2','2026-12-04','로직 한 줄 칠하기·업데이트 안내',['네모네모 로직에서 끌어서 칠할 때 처음 움직인 방향(가로·세로) 한 줄로 곧게 칠해져요. 빨리 끌어도 사이 칸이 빠지지 않아요','꼭 필요한 업데이트가 나오면 앱을 켤 때 업데이트 창이 떠요 (업데이트해야 계속할 수 있어요, 게임 기록은 그대로)']],
   ['8.1','2026-12-02','출석 코인과 새 광고',['하루 첫 접속 때 출석 코인 20개를 받아요 (구글 플레이 앱에서는 광고를 보면 40개)','상점에서 광고를 보고 방패를 받을 수 있어요 (하루 2번, 구글 플레이 앱)','꾸미기에서 광고를 보고 아직 안 산 꾸미기를 오늘 하루 써 볼 수 있어요 (구글 플레이 앱)','오늘의 과자를 처음 완성하면 광고를 보고 보너스 50코인 (구글 플레이 앱)','구글 플레이 앱: 라운드 화면 아래 띠 광고, 클리어 5번에 한 번 전면 광고 (처음 30라운드 제외)']],
   ['8.0','2026-12-02','화면이 단순해졌어요',['지도가 라운드 번호 칸으로 바뀌었어요. 가운데 큰 "이어하기" 버튼으로 바로 이어서 할 수 있어요','지역 마지막 라운드를 깨면 다음 지역이 바로 열려요 (별 70% 조건·배 이동 장면 없음)','하트는 시작할 때 쓰지 않고, 실패했을 때만 1개 줄어요 (과자 나라 쿠키 하트도 같아요)','업적·꾸미기는 프로필을 누르면 있어요','과자 나라도 같은 화면이 되었고, "퍼즐 나라" 버튼으로 본 게임에 돌아가요','실패 후 이어하기·코인 2배 광고는 없어졌어요']],
   ['7.9','2026-11-24','랭킹 이름이 더 잘 보여요',['랭킹 목록에서 클리어 횟수·평균 시간 줄을 없애고 닉네임이 더 길게 보이도록 했어요','맨 위 "내 순위" 카드에서도 닉네임이 잘리지 않게 했어요']],
