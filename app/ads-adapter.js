@@ -73,11 +73,12 @@
         var done=false,subs=[];
         function finish(ok){if(done)return;done=true;interBusy=false;subs.forEach(function(x){try{x.remove()}catch(e){}});resolve(ok)}
         function on(ev,fn){return Promise.resolve(A.addListener(ev,fn)).then(function(h){if(h)subs.push(h)})}
+        // 불러오기는 8초까지만 기다림(인터넷이 느리면 게임을 오래 막지 않게), 화면에 뜬 뒤에는 닫을 때까지(최대 2분)
+        var tLoad=setTimeout(function(){finish(false)},8000),shown=false;
         Promise.all([on('interstitialAdDismissed',function(){finish(true)}),on('interstitialAdFailedToLoad',function(){finish(false)}),on('interstitialAdFailedToShow',function(){finish(false)})])
           .then(function(){return A.prepareInterstitial({adId:CFG.interstitial,isTesting:!!CFG.testing})})
-          .then(function(){return A.showInterstitial()})
+          .then(function(){if(done)return;clearTimeout(tLoad);shown=true;setTimeout(function(){finish(false)},120000);return A.showInterstitial()})
           .catch(function(){finish(false)});
-        setTimeout(function(){finish(false)},60000);
       });
     }).catch(function(){interBusy=false;return false});
   }

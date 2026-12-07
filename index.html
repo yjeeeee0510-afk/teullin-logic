@@ -2999,7 +2999,8 @@ let retryRound=0;
 $('#mRetry').addEventListener('click',()=>{if(!retryRound)return;pendingNext=0;$('#veil').hidden=true;const r=retryRound;ADS.afterClear(()=>startRound(r))});
 
 /* ---------- round select ---------- */
-function startRound(n){
+function startRound(n,adDone){
+  if(!adDone&&ADS.pending()){ADS.beforeRound(()=>startRound(n,true));return}   // 8.2: 못 본 전면 광고 먼저
   // 8.0: 하트는 시작할 때 걸지 않고 실패했을 때만 1개 줄어든다. 0개면 시작 못 함(광고·상점으로 받기). 운영진은 하트를 쓰지 않음.
   const adm=isAdmin();
   if(!adm){regenHearts();if(W().hearts<=0){if(inGame)showMenu();noHeart();return}}
@@ -3651,7 +3652,8 @@ const CANDY=(function(){
   }
 
   /* ---------- 퍼즐 판 ---------- */
-  function start(n,daily){
+  function start(n,daily,adDone){
+    if(!adDone&&ADS.pending()){ADS.beforeRound(()=>start(n,daily,true));return}   // 8.2: 못 본 전면 광고 먼저
     ADS.banner(false);
     const adm=isAdmin();
     let code,title;
@@ -5567,13 +5569,22 @@ const ADS=(function(){
     else{setBanH(0);b.hide()}
   }
   // 8.1 전면 광고: 클리어(본 게임 31라운드부터·과자 나라 31판부터, 오늘의 과자 제외)를 세어 5번째마다, 클리어 창을 닫을 때 한 번
-  let clears=0,pend=false;
-  function clearTick(n){if(n>30&&!isStaff()&&!QA){clears++;if(clears%5===0)pend=true}}
-  async function afterClear(fn){
-    if(pend&&okAll()&&interP()){pend=false;banner(false);try{await interP().show()}catch(e){}}
-    fn();
+  // 8.2(A-057): 볼 차례인 전면 광고는 기기에 저장(sekan-adpend)하고, 끝까지 보고 닫았을 때만 지움.
+  // 도중에 게임을 끄면 다음 라운드를 시작할 때 그 광고부터 나옴. 광고를 못 띄우면(인터넷·재고 없음) 그냥 진행하고 다음에 다시.
+  let clears=0;
+  const pendOn=()=>!!store.get('sekan-adpend',false),setPend=v=>store.set('sekan-adpend',!!v);
+  function clearTick(n){if(n>30&&!isStaff()&&!QA){clears++;if(clears%5===0)setPend(true)}}
+  let lastTry=0;
+  async function showPending(){
+    if(!pendOn()||!okAll()||!interP()||Date.now()-lastTry<30000)return;lastTry=Date.now();banner(false);
+    let ok=false;try{ok=await interP().show()}catch(e){}
+    if(ok)setPend(false);
   }
-  return {can,left,show,claim,say,shopHTML,merge,banner,clearTick,afterClear};
+  async function afterClear(fn){await showPending();fn()}
+  // 라운드 시작 전: 못 본 광고가 남아 있으면 먼저 보여 줌
+  async function beforeRound(fn){await showPending();fn()}
+  const pending=()=>pendOn()&&okAll()&&!!interP()&&Date.now()-lastTry>=30000;   // 방금(30초 안) 시도했으면 다시 기다리게 하지 않음
+  return {can,left,show,claim,say,shopHTML,merge,banner,clearTick,afterClear,beforeRound,pending};
 })();
 
 /* ---------- 8.1 출석: 하루 첫 접속 20코인, 광고를 보면 40코인 (연속 일수는 표시만) ---------- */
