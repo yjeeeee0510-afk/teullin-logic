@@ -1,0 +1,379 @@
+{
+ "note": "8.3 틀린그림 추가 그림 요청(A-062): 배경 6·물건 60. 물건은 파란 바탕(#0047FF) 시트 10장(각 6개), 배경은 가로 1536x1024 6장. 같은 모양 색 변형(same shape)은 바꿔치기 문제(GROUPS)용.",
+ "sheets": [
+  {
+   "id": "X1",
+   "bg": "파랑",
+   "hex": "#0047FF",
+   "region": "꽃 언덕",
+   "items": [
+    {
+     "id": "gazeboWhite",
+     "ko": "흰 정자"
+    },
+    {
+     "id": "gazeboPink",
+     "ko": "분홍 정자"
+    },
+    {
+     "id": "wellStone",
+     "ko": "돌 우물"
+    },
+    {
+     "id": "wheelbarrow",
+     "ko": "외바퀴 수레"
+    },
+    {
+     "id": "scarecrow",
+     "ko": "허수아비"
+    },
+    {
+     "id": "birdbath",
+     "ko": "새 물그릇"
+    }
+   ],
+   "prompt": "A game sprite sheet of 6 separate objects, each an isolated cutout floating on a perfectly flat, uniform solid pure blue background (#0047FF) with no gradient and no texture. 2 rows x 3 columns, every object centered in its own cell, wide even spacing, nothing touching or overlapping, nothing cut off at the edges. No ground, no cast shadows, no reflections, no glow outside the objects. Cute soft 3D clay toy style, rounded chunky shapes, gentle gloss, bright pastel colors, light from the top-left, same art style as the attached reference images. White parts must be clearly shaded cream-white, never pure flat white. No text, no logos, no watermark. Image size 1536x1024.\nRow 1: a small round cream-white garden gazebo with a mint dome roof | the same gazebo with a pink dome roof (same shape) | a little stone well with a wooden roof and a bucket\nRow 2: a wooden wheelbarrow full of orange carrots | a friendly scarecrow with a straw hat and patched blue shirt | a stone birdbath with a small blue bird on the rim"
+  },
+  {
+   "id": "X2",
+   "bg": "파랑",
+   "hex": "#0047FF",
+   "region": "꽃 언덕·푸른 바다",
+   "items": [
+    {
+     "id": "sunflowerTall",
+     "ko": "해바라기"
+    },
+    {
+     "id": "watercanGreen",
+     "ko": "초록 물뿌리개"
+    },
+    {
+     "id": "watercanRed",
+     "ko": "빨간 물뿌리개"
+    },
+    {
+     "id": "boatRow",
+     "ko": "작은 나룻배"
+    },
+    {
+     "id": "buoyRed",
+     "ko": "빨간 부표"
+    },
+    {
+     "id": "fishBarrel",
+     "ko": "생선 통"
+    }
+   ],
+   "prompt": "A game sprite sheet of 6 separate objects, each an isolated cutout floating on a perfectly flat, uniform solid pure blue background (#0047FF) with no gradient and no texture. 2 rows x 3 columns, every object centered in its own cell, wide even spacing, nothing touching or overlapping, nothing cut off at the edges. No ground, no cast shadows, no reflections, no glow outside the objects. Cute soft 3D clay toy style, rounded chunky shapes, gentle gloss, bright pastel colors, light from the top-left, same art style as the attached reference images. White parts must be clearly shaded cream-white, never pure flat white. No text, no logos, no watermark. Image size 1536x1024.\nRow 1: a tall smiling sunflower in a clay pot | a green watering can | the same watering can in red (same shape)\nRow 2: a small wooden rowboat with two oars | a round red-and-white buoy with a small flag | a wooden barrel with two silver fish peeking out"
+  },
+  {
+   "id": "X3",
+   "bg": "파랑",
+   "hex": "#0047FF",
+   "region": "푸른 바다",
+   "items": [
+    {
+     "id": "pierPost",
+     "ko": "부두 기둥"
+    },
+    {
+     "id": "anchorBlue",
+     "ko": "파란 닻"
+    },
+    {
+     "id": "anchorGold",
+     "ko": "금 닻"
+    },
+    {
+     "id": "surfboardYellow",
+     "ko": "노란 서핑보드"
+    },
+    {
+     "id": "treasureChest",
+     "ko": "보물 상자"
+    },
+    {
+     "id": "turtleSea",
+     "ko": "바다거북"
+    }
+   ],
+   "prompt": "A game sprite sheet of 6 separate objects, each an isolated cutout floating on a perfectly flat, uniform solid pure blue background (#0047FF) with no gradient and no texture. 2 rows x 3 columns, every object centered in its own cell, wide even spacing, nothing touching or overlapping, nothing cut off at the edges. No ground, no cast shadows, no reflections, no glow outside the objects. Cute soft 3D clay toy style, rounded chunky shapes, gentle gloss, bright pastel colors, light from the top-left, same art style as the attached reference images. White parts must be clearly shaded cream-white, never pure flat white. No text, no logos, no watermark. Image size 1536x1024.\nRow 1: a short wooden pier post wrapped with rope | a chunky navy-blue anchor | the same anchor in gold (same shape)\nRow 2: a yellow surfboard standing upright with a wave stripe | a small open treasure chest with pearls and coins | a cute green sea turtle"
+  },
+  {
+   "id": "X4",
+   "bg": "파랑",
+   "hex": "#0047FF",
+   "region": "눈 덮인 산",
+   "items": [
+    {
+     "id": "snowCabinBlue",
+     "ko": "파란 오두막"
+    },
+    {
+     "id": "lanternIce",
+     "ko": "얼음 등불"
+    },
+    {
+     "id": "polarBear",
+     "ko": "북극곰"
+    },
+    {
+     "id": "sledRed",
+     "ko": "빨간 썰매"
+    },
+    {
+     "id": "sledBlue",
+     "ko": "파란 썰매"
+    },
+    {
+     "id": "skisCrossed",
+     "ko": "스키"
+    }
+   ],
+   "prompt": "A game sprite sheet of 6 separate objects, each an isolated cutout floating on a perfectly flat, uniform solid pure blue background (#0047FF) with no gradient and no texture. 2 rows x 3 columns, every object centered in its own cell, wide even spacing, nothing touching or overlapping, nothing cut off at the edges. No ground, no cast shadows, no reflections, no glow outside the objects. Cute soft 3D clay toy style, rounded chunky shapes, gentle gloss, bright pastel colors, light from the top-left, same art style as the attached reference images. White parts must be clearly shaded cream-white, never pure flat white. No text, no logos, no watermark. Image size 1536x1024.\nRow 1: a tiny log cabin with a blue roof covered in snow | an ice lantern glowing soft blue | a cute small polar bear sitting\nRow 2: a red wooden sled with a scarf on it | the same sled in blue (same shape) | a pair of crossed orange skis with poles stuck in a snow mound"
+  },
+  {
+   "id": "X5",
+   "bg": "파랑",
+   "hex": "#0047FF",
+   "region": "눈 덮인 산·별빛 하늘",
+   "items": [
+    {
+     "id": "hotCocoa",
+     "ko": "코코아 잔"
+    },
+    {
+     "id": "snowGlobe",
+     "ko": "스노볼"
+    },
+    {
+     "id": "telescope",
+     "ko": "망원경"
+    },
+    {
+     "id": "crystalBall",
+     "ko": "수정 구슬"
+    },
+    {
+     "id": "crystalBallTeal",
+     "ko": "청록 수정 구슬"
+    },
+    {
+     "id": "starLampPost",
+     "ko": "별 가로등"
+    }
+   ],
+   "prompt": "A game sprite sheet of 6 separate objects, each an isolated cutout floating on a perfectly flat, uniform solid pure blue background (#0047FF) with no gradient and no texture. 2 rows x 3 columns, every object centered in its own cell, wide even spacing, nothing touching or overlapping, nothing cut off at the edges. No ground, no cast shadows, no reflections, no glow outside the objects. Cute soft 3D clay toy style, rounded chunky shapes, gentle gloss, bright pastel colors, light from the top-left, same art style as the attached reference images. White parts must be clearly shaded cream-white, never pure flat white. No text, no logos, no watermark. Image size 1536x1024.\nRow 1: a big mug of hot cocoa with marshmallows | a snow globe with a tiny house inside | a brass telescope on a tripod\nRow 2: a lilac crystal ball on a gold stand | the same crystal ball in teal (same shape) | a lamp post topped with a glowing yellow star"
+  },
+  {
+   "id": "X6",
+   "bg": "파랑",
+   "hex": "#0047FF",
+   "region": "별빛 하늘",
+   "items": [
+    {
+     "id": "moonSwing",
+     "ko": "달 그네"
+    },
+    {
+     "id": "rocketToy",
+     "ko": "장난감 로켓"
+    },
+    {
+     "id": "rocketToyBlue",
+     "ko": "파란 로켓"
+    },
+    {
+     "id": "owlSleep",
+     "ko": "잠자는 부엉이"
+    },
+    {
+     "id": "magicBook",
+     "ko": "마법책"
+    },
+    {
+     "id": "cometJar",
+     "ko": "혜성 병"
+    }
+   ],
+   "prompt": "A game sprite sheet of 6 separate objects, each an isolated cutout floating on a perfectly flat, uniform solid pure blue background (#0047FF) with no gradient and no texture. 2 rows x 3 columns, every object centered in its own cell, wide even spacing, nothing touching or overlapping, nothing cut off at the edges. No ground, no cast shadows, no reflections, no glow outside the objects. Cute soft 3D clay toy style, rounded chunky shapes, gentle gloss, bright pastel colors, light from the top-left, same art style as the attached reference images. White parts must be clearly shaded cream-white, never pure flat white. No text, no logos, no watermark. Image size 1536x1024.\nRow 1: a crescent moon swing hanging from two ropes | a chunky red-and-white toy rocket | the same rocket in blue-and-white (same shape)\nRow 2: a sleepy purple owl on a branch | an open glowing spell book with stars floating out | a glass jar holding a tiny glowing comet"
+  },
+  {
+   "id": "X7",
+   "bg": "파랑",
+   "hex": "#0047FF",
+   "region": "하늘섬",
+   "items": [
+    {
+     "id": "hotAirBalloonSmall",
+     "ko": "작은 열기구"
+    },
+    {
+     "id": "cloudSheep",
+     "ko": "구름 양"
+    },
+    {
+     "id": "windChime",
+     "ko": "풍경"
+    },
+    {
+     "id": "kitePurple",
+     "ko": "보라 연"
+    },
+    {
+     "id": "kiteOrange",
+     "ko": "주황 연"
+    },
+    {
+     "id": "floatingRock",
+     "ko": "떠 있는 바위"
+    }
+   ],
+   "prompt": "A game sprite sheet of 6 separate objects, each an isolated cutout floating on a perfectly flat, uniform solid pure blue background (#0047FF) with no gradient and no texture. 2 rows x 3 columns, every object centered in its own cell, wide even spacing, nothing touching or overlapping, nothing cut off at the edges. No ground, no cast shadows, no reflections, no glow outside the objects. Cute soft 3D clay toy style, rounded chunky shapes, gentle gloss, bright pastel colors, light from the top-left, same art style as the attached reference images. White parts must be clearly shaded cream-white, never pure flat white. No text, no logos, no watermark. Image size 1536x1024.\nRow 1: a small striped hot air balloon | a fluffy cloud-shaped sheep | a wind chime with pastel tubes\nRow 2: a diamond kite in purple with a bow tail | the same kite in orange (same shape) | a small floating rock island with grass and a flower on top"
+  },
+  {
+   "id": "X8",
+   "bg": "파랑",
+   "hex": "#0047FF",
+   "region": "하늘섬·천국",
+   "items": [
+    {
+     "id": "featherQuill",
+     "ko": "깃펜"
+    },
+    {
+     "id": "cloudCastle",
+     "ko": "구름성"
+    },
+    {
+     "id": "rainbowArch",
+     "ko": "무지개 아치"
+    },
+    {
+     "id": "angelBell",
+     "ko": "천사 종"
+    },
+    {
+     "id": "angelBellSilver",
+     "ko": "은 천사 종"
+    },
+    {
+     "id": "lyreHarp",
+     "ko": "리라"
+    }
+   ],
+   "prompt": "A game sprite sheet of 6 separate objects, each an isolated cutout floating on a perfectly flat, uniform solid pure blue background (#0047FF) with no gradient and no texture. 2 rows x 3 columns, every object centered in its own cell, wide even spacing, nothing touching or overlapping, nothing cut off at the edges. No ground, no cast shadows, no reflections, no glow outside the objects. Cute soft 3D clay toy style, rounded chunky shapes, gentle gloss, bright pastel colors, light from the top-left, same art style as the attached reference images. White parts must be clearly shaded cream-white, never pure flat white. No text, no logos, no watermark. Image size 1536x1024.\nRow 1: a white feather quill in a gold inkpot | a tiny castle made of clouds with pink flags | a short rainbow arch ending in two small clouds\nRow 2: a golden bell with small white wings | the same winged bell in silver (same shape) | a small golden lyre"
+  },
+  {
+   "id": "X9",
+   "bg": "파랑",
+   "hex": "#0047FF",
+   "region": "천국",
+   "items": [
+    {
+     "id": "haloStand",
+     "ko": "후광 거치대"
+    },
+    {
+     "id": "pearlGate",
+     "ko": "진주 문"
+    },
+    {
+     "id": "lightTree2",
+     "ko": "빛나무"
+    },
+    {
+     "id": "lightTree2Pink",
+     "ko": "분홍 빛나무"
+    },
+    {
+     "id": "starFountain",
+     "ko": "별 분수"
+    },
+    {
+     "id": "cherubStatue",
+     "ko": "천사 조각상"
+    }
+   ],
+   "prompt": "A game sprite sheet of 6 separate objects, each an isolated cutout floating on a perfectly flat, uniform solid pure blue background (#0047FF) with no gradient and no texture. 2 rows x 3 columns, every object centered in its own cell, wide even spacing, nothing touching or overlapping, nothing cut off at the edges. No ground, no cast shadows, no reflections, no glow outside the objects. Cute soft 3D clay toy style, rounded chunky shapes, gentle gloss, bright pastel colors, light from the top-left, same art style as the attached reference images. White parts must be clearly shaded cream-white, never pure flat white. No text, no logos, no watermark. Image size 1536x1024.\nRow 1: a golden halo resting on a pearl stand | a small arched pearl gate | a round tree with glowing pale-yellow leaves\nRow 2: the same tree with glowing pale-pink leaves (same shape) | a small fountain spraying tiny stars | a tiny cute cherub statue on a pedestal"
+  },
+  {
+   "id": "X10",
+   "bg": "파랑",
+   "hex": "#0047FF",
+   "region": "천국·여러 지역",
+   "items": [
+    {
+     "id": "giftBoxGold",
+     "ko": "금 선물 상자"
+    },
+    {
+     "id": "giftBoxBlue",
+     "ko": "파란 선물 상자"
+    },
+    {
+     "id": "teaSet",
+     "ko": "찻잔 세트"
+    },
+    {
+     "id": "picnicBasket",
+     "ko": "소풍 바구니"
+    },
+    {
+     "id": "musicBox",
+     "ko": "오르골"
+    },
+    {
+     "id": "hourglass",
+     "ko": "모래시계"
+    }
+   ],
+   "prompt": "A game sprite sheet of 6 separate objects, each an isolated cutout floating on a perfectly flat, uniform solid pure blue background (#0047FF) with no gradient and no texture. 2 rows x 3 columns, every object centered in its own cell, wide even spacing, nothing touching or overlapping, nothing cut off at the edges. No ground, no cast shadows, no reflections, no glow outside the objects. Cute soft 3D clay toy style, rounded chunky shapes, gentle gloss, bright pastel colors, light from the top-left, same art style as the attached reference images. White parts must be clearly shaded cream-white, never pure flat white. No text, no logos, no watermark. Image size 1536x1024.\nRow 1: a gift box with gold wrapping and a white ribbon | the same gift box in blue wrapping (same shape) | a teapot with two little cups on a tray\nRow 2: a woven picnic basket with a checkered cloth | an open music box with a tiny dancer | a gold hourglass with pink sand"
+  }
+ ],
+ "bgs": [
+  {
+   "id": "BG30",
+   "file": "scene_flowerhill2",
+   "region": "꽃 언덕",
+   "ko": "틀린그림 배경(8.3 추가)",
+   "prompt": "A wide landscape game background, horizontal 1536x1024: sunset flower garden with a winding brick path, low hedges and a pond; the horizon is about one third from the top and the lower two thirds is open flat ground with only tiny details near the edges, leaving a large empty area for placing objects. Cute soft 3D clay toy style, bright pastel colors, same art style as the attached reference images. No text, no logos, no watermark."
+  },
+  {
+   "id": "BG31",
+   "file": "scene_beach2",
+   "region": "푸른 바다",
+   "ko": "틀린그림 배경(8.3 추가)",
+   "prompt": "A wide landscape game background, horizontal 1536x1024: calm harbor bay with a wooden boardwalk along the bottom edge, turquoise water and small distant islands; the horizon is about one third from the top and the lower two thirds is open flat ground with only tiny details near the edges, leaving a large empty area for placing objects. Cute soft 3D clay toy style, bright pastel colors, same art style as the attached reference images. No text, no logos, no watermark."
+  },
+  {
+   "id": "BG32",
+   "file": "scene_snowmount2",
+   "region": "눈 덮인 산",
+   "ko": "틀린그림 배경(8.3 추가)",
+   "prompt": "A wide landscape game background, horizontal 1536x1024: frozen lake valley at dawn with snowy pine hills far away and pink sky; the horizon is about one third from the top and the lower two thirds is open flat ground with only tiny details near the edges, leaving a large empty area for placing objects. Cute soft 3D clay toy style, bright pastel colors, same art style as the attached reference images. No text, no logos, no watermark."
+  },
+  {
+   "id": "BG33",
+   "file": "scene_nightsky2",
+   "region": "별빛 하늘",
+   "ko": "틀린그림 배경(8.3 추가)",
+   "prompt": "A wide landscape game background, horizontal 1536x1024: aurora night meadow with green-violet northern lights and a big moon; the horizon is about one third from the top and the lower two thirds is open flat ground with only tiny details near the edges, leaving a large empty area for placing objects. Cute soft 3D clay toy style, bright pastel colors, same art style as the attached reference images. No text, no logos, no watermark."
+  },
+  {
+   "id": "BG34",
+   "file": "scene_skyisland2",
+   "region": "하늘섬",
+   "ko": "틀린그림 배경(8.3 추가)",
+   "prompt": "A wide landscape game background, horizontal 1536x1024: floating garden islands above a sea of clouds with a soft golden sunrise; the horizon is about one third from the top and the lower two thirds is open flat ground with only tiny details near the edges, leaving a large empty area for placing objects. Cute soft 3D clay toy style, bright pastel colors, same art style as the attached reference images. No text, no logos, no watermark."
+  },
+  {
+   "id": "BG35",
+   "file": "scene_heaven2",
+   "region": "천국",
+   "ko": "틀린그림 배경(8.3 추가)",
+   "prompt": "A wide landscape game background, horizontal 1536x1024: pearl-white palace courtyard with golden light, soft clouds and a distant crystal tower; the horizon is about one third from the top and the lower two thirds is open flat ground with only tiny details near the edges, leaving a large empty area for placing objects. Cute soft 3D clay toy style, bright pastel colors, same art style as the attached reference images. No text, no logos, no watermark."
+  }
+ ]
+}

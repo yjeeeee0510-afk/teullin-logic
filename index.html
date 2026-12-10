@@ -1696,7 +1696,7 @@ const STAGES=[
   {name:'퍼즐 맞추기',desc:'그림이 조각났어요. 조각 두 개를 차례로 누르면 자리가 바뀝니다. 제자리에 맞게 둔 조각은 고정돼요.'}
 ];
 // 지역마다 라운드 수가 다를 수 있음: 지역 z 는 ZSTART[z]+1 ~ ZSTART[z+1] 라운드
-const ZSTART=[0,90,180,270,360,510,720],MAXR=ZSTART[ZSTART.length-1],TSIZE=30;
+const ZSTART=[0,90,180,270,360,510,900],MAXR=ZSTART[ZSTART.length-1],TSIZE=30;
 const typeOf=n=>(n-1)%3;
 const zoneOf=n=>{n=Math.max(1,Math.min(MAXR,n));let z=0;while(n>ZSTART[z+1])z++;return z};
 const zLo=z=>ZSTART[z]+1,zHi=z=>ZSTART[z+1],zLen=z=>ZSTART[z+1]-ZSTART[z];
@@ -1731,7 +1731,14 @@ const ZONE_DIFF=[
   {spot:13,logic:12, jig:7, dd:1.00},  // 601–630
   {spot:13,logic:12, jig:7, dd:1.00},  // 631–660
   {spot:14,logic:12, jig:7, dd:1.00},  // 661–690
-  {spot:14,logic:12, jig:7, dd:1.00}   // 691–720
+  {spot:14,logic:12, jig:7, dd:1.00},  // 691–720
+  // 8.3(A-062): 천국을 900까지 연장 — 721~900은 천국 마지막 단계와 같은 난이도(퍼즐 상한 7×7·로직 12×12 유지)
+  {spot:14,logic:12, jig:7, dd:1.00},  // 721–750
+  {spot:14,logic:12, jig:7, dd:1.00},  // 751–780
+  {spot:14,logic:12, jig:7, dd:1.00},  // 781–810
+  {spot:14,logic:12, jig:7, dd:1.00},  // 811–840
+  {spot:14,logic:12, jig:7, dd:1.00},  // 841–870
+  {spot:14,logic:12, jig:7, dd:1.00}   // 871–900
 ];
 const ZD=r=>ZONE_DIFF[Math.min(ZONE_DIFF.length-1,Math.floor((Math.max(1,r)-1)/TSIZE))];
 const SIZE={spot:r=>ZD(r).spot,logic:r=>ZD(r).logic,jig:r=>ZD(r).jig};
@@ -4048,6 +4055,8 @@ const RANK=(function(){
     if(P.candy)Object.assign(row,CANDY.mine());
     const send=b=>api('/rest/v1/leaderboard?on_conflict=id',{method:'POST',headers:Object.assign(bearer(s),{Prefer:'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify(b)});
     try{await send(row)}catch(e){
+      // 8.3: 서버 제한(라운드 720·별 2160)을 아직 900·2700으로 안 넓혔으면 그 안으로 맞춰 다시 보냄
+      if(e&&(e.code==='23514'||/check constraint/i.test(e.message||''))&&(row.best_round>720||row.stars>2160)){row.best_round=Math.min(720,row.best_round);row.stars=Math.min(2160,row.stars);try{await send(row);store.set('sekan-rank-pending',false);return}catch(e7){e=e7}}
       // 서버 제한(라운드 510·별 1530)을 아직 안 넓혔으면 그 안으로 맞춰 다시 보냄 (천국 SQL 실행 전 대비)
       if(e&&(e.code==='23514'||/check constraint/i.test(e.message||''))&&(row.best_round>510||row.stars>1530)){row.best_round=Math.min(510,row.best_round);row.stars=Math.min(1530,row.stars);try{await send(row);store.set('sekan-rank-pending',false);return}catch(e4){e=e4}}
       // 서버에 꾸미기 칸(deco)이 아직 없으면 그 칸만 빼고 다시 보냄 (6.6 SQL 실행 전 대비)
@@ -5177,7 +5186,7 @@ function openAvatar(){
 
 /* ---------- 패치 노트 (운영진만 봄) — 패치 번호를 올릴 때 맨 위에 한 줄 추가 ---------- */
 const PATCH_NOTES=[
-  ['8.3','2026-12-10','과자 나라 상점 광고',['구글 플레이 앱: 과자 나라 상점에서도 광고를 보고 쿠키 하트·힌트·방패를 받을 수 있어요 (하루 횟수는 본 게임과 함께 세요)']],
+  ['8.3','2026-12-10','900라운드·과자 나라 상점 광고',['천국 지역이 900라운드까지 늘어났어요 (721~900)','구글 플레이 앱: 과자 나라 상점에서도 광고를 보고 쿠키 하트·힌트·방패를 받을 수 있어요 (하루 횟수는 본 게임과 함께 세요)']],
   ['8.2','2026-12-04','코인 지킴이·로직 한 줄 칠하기·업데이트 안내',['코인을 서버에 안전하게 저장해요. 폰·컴퓨터를 같이 써도 코인이 예전 숫자로 돌아가지 않아요','네모네모 로직에서 끌어서 칠할 때 처음 움직인 방향(가로·세로) 한 줄로 곧게 칠해져요. 빨리 끌어도 사이 칸이 빠지지 않아요','꼭 필요한 업데이트가 나오면 앱을 켤 때 업데이트 창이 떠요 (업데이트해야 계속할 수 있어요, 게임 기록은 그대로)']],
   ['8.1','2026-12-02','출석 코인과 새 광고',['하루 첫 접속 때 출석 코인 20개를 받아요 (구글 플레이 앱에서는 광고를 보면 40개)','상점에서 광고를 보고 방패를 받을 수 있어요 (하루 2번, 구글 플레이 앱)','꾸미기에서 광고를 보고 아직 안 산 꾸미기를 오늘 하루 써 볼 수 있어요 (구글 플레이 앱)','오늘의 과자를 처음 완성하면 광고를 보고 보너스 50코인 (구글 플레이 앱)','구글 플레이 앱: 라운드 화면 아래 띠 광고, 클리어 5번에 한 번 전면 광고 (처음 30라운드 제외)']],
   ['8.0','2026-12-02','화면이 단순해졌어요',['지도가 라운드 번호 칸으로 바뀌었어요. 가운데 큰 "이어하기" 버튼으로 바로 이어서 할 수 있어요','지역 마지막 라운드를 깨면 다음 지역이 바로 열려요 (별 70% 조건·배 이동 장면 없음)','하트는 시작할 때 쓰지 않고, 실패했을 때만 1개 줄어요 (과자 나라 쿠키 하트도 같아요)','업적·꾸미기는 프로필을 누르면 있어요','과자 나라도 같은 화면이 되었고, "퍼즐 나라" 버튼으로 본 게임에 돌아가요','실패 후 이어하기·코인 2배 광고는 없어졌어요']],
