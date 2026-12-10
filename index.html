@@ -1465,7 +1465,7 @@ window.addEventListener('error',function(e){var w=document.getElementById('intro
     <p class="intro-warn" id="introWarn">게임이 아직 실행되지 않았어요. 미리보기 화면(파일 앱·카카오톡 등)에서는 게임이 동작하지 않으니 Safari나 Chrome 브라우저로 열어 주세요.</p>
   </div>
   <span class="intro-made" id="introMade">Made by 중독 게임사</span>
-  <span class="intro-ver" id="introVer" aria-label="패치 버전">패치 8.2</span>
+  <span class="intro-ver" id="introVer" aria-label="패치 버전">패치 8.3</span>
 </div>
 <div class="wrap">
   <header class="top">
@@ -3908,6 +3908,7 @@ const CANDY=(function(){
       <div class="shop-item"><div class="si-ico">${cookieIco(false)}</div><div class="si-txt"><b>쿠키 하트 1개</b><span>과자 나라 라운드에 도전할 때 필요해요 · 본 게임 하트와 따로예요</span></div><button class="btn primary si-buy" id="csCookie" type="button">${ICON.coin}${CK_PRICE}</button></div>
       <div class="shop-item"><div class="si-ico">${ICON.bulb}</div><div class="si-txt"><b>힌트 1개</b><span>과자 판에서 친구 한 명 자리 알려주기 · 본 게임과 같이 써요</span></div><button class="btn primary si-buy" id="csHint" type="button">${ICON.coin}${HINT_PRICE}</button></div>
       <div class="shop-item"><div class="si-ico">${SHIELD_ICO}</div><div class="si-txt"><b>실수 방패 1개</b><span>실수가 ${CMISS}번이 되면 자동으로 1개 쓰고 계속해요 · 본 게임과 같이 써요</span></div><button class="btn primary si-buy" id="csShield" type="button">${ICON.coin}${SHIELD_PRICE}</button></div>
+      ${ADS.shopHTML('candy')}
       <p class="formmsg shop-msg" id="csMsg" aria-live="polite">${msg?esc(msg):''}</p>
       <p class="rank-note">라운드를 깨면 별 1개 ${STAR_COIN[1]}코인, 2개 ${STAR_COIN[2]}코인, 3개 ${STAR_COIN[3]}코인을 받아요. 쿠키 하트는 ${CK_EVERY/60000}분마다 1개씩(최대 ${CK_MAX}개) 무료로 구워져요.</p>
       <div class="row"><button class="btn" id="csClose" type="button">닫기</button></div></div>`);
@@ -5176,6 +5177,7 @@ function openAvatar(){
 
 /* ---------- 패치 노트 (운영진만 봄) — 패치 번호를 올릴 때 맨 위에 한 줄 추가 ---------- */
 const PATCH_NOTES=[
+  ['8.3','2026-12-10','과자 나라 상점 광고',['구글 플레이 앱: 과자 나라 상점에서도 광고를 보고 쿠키 하트·힌트·방패를 받을 수 있어요 (하루 횟수는 본 게임과 함께 세요)']],
   ['8.2','2026-12-04','코인 지킴이·로직 한 줄 칠하기·업데이트 안내',['코인을 서버에 안전하게 저장해요. 폰·컴퓨터를 같이 써도 코인이 예전 숫자로 돌아가지 않아요','네모네모 로직에서 끌어서 칠할 때 처음 움직인 방향(가로·세로) 한 줄로 곧게 칠해져요. 빨리 끌어도 사이 칸이 빠지지 않아요','꼭 필요한 업데이트가 나오면 앱을 켤 때 업데이트 창이 떠요 (업데이트해야 계속할 수 있어요, 게임 기록은 그대로)']],
   ['8.1','2026-12-02','출석 코인과 새 광고',['하루 첫 접속 때 출석 코인 20개를 받아요 (구글 플레이 앱에서는 광고를 보면 40개)','상점에서 광고를 보고 방패를 받을 수 있어요 (하루 2번, 구글 플레이 앱)','꾸미기에서 광고를 보고 아직 안 산 꾸미기를 오늘 하루 써 볼 수 있어요 (구글 플레이 앱)','오늘의 과자를 처음 완성하면 광고를 보고 보너스 50코인 (구글 플레이 앱)','구글 플레이 앱: 라운드 화면 아래 띠 광고, 클리어 5번에 한 번 전면 광고 (처음 30라운드 제외)']],
   ['8.0','2026-12-02','화면이 단순해졌어요',['지도가 라운드 번호 칸으로 바뀌었어요. 가운데 큰 "이어하기" 버튼으로 바로 이어서 할 수 있어요','지역 마지막 라운드를 깨면 다음 지역이 바로 열려요 (별 70% 조건·배 이동 장면 없음)','하트는 시작할 때 쓰지 않고, 실패했을 때만 1개 줄어요 (과자 나라 쿠키 하트도 같아요)','업적·꾸미기는 프로필을 누르면 있어요','과자 나라도 같은 화면이 되었고, "퍼즐 나라" 버튼으로 본 게임에 돌아가요','실패 후 이어하기·코인 2배 광고는 없어졌어요']],
@@ -5536,18 +5538,20 @@ const ADS=(function(){
     walletChanged();SFX.play('buy');NATIVE.buzz('win');
     say(k==='hint'?'힌트 +1':k==='cookie'?'쿠키 하트 +1':k==='shield'?'방패 +1':'하트 +1');return true;
   }
-  function shopInner(){
+  function shopInner(kind){
     const b=[];
-    if(can('heart'))b.push(`<button class="btn primary adbtn" type="button" data-ad="heart">▶ 광고 보고 하트 1개 (오늘 ${left('heart')}회 남음)</button>`);
+    // 8.3: 과자 나라 상점은 하트 대신 쿠키 하트(하루 한도는 하트와 합산)
+    if(kind==='candy'){if(can('cookie'))b.push(`<button class="btn primary adbtn" type="button" data-ad="cookie">▶ 광고 보고 쿠키 하트 1개 (오늘 ${left('cookie')}회 남음)</button>`)}
+    else if(can('heart'))b.push(`<button class="btn primary adbtn" type="button" data-ad="heart">▶ 광고 보고 하트 1개 (오늘 ${left('heart')}회 남음)</button>`);
     if(can('hint'))b.push(`<button class="btn primary adbtn" type="button" data-ad="hint">▶ 광고 보고 힌트 1개 (오늘 ${left('hint')}회 남음)</button>`);
     if(can('shield')&&(W().shields||0)<SHIELD_MAX)b.push(`<button class="btn primary adbtn" type="button" data-ad="shield">▶ 광고 보고 방패 1개 (오늘 ${left('shield')}회 남음)</button>`);
     return b.join('');
   }
-  const shopHTML=()=>{const h=shopInner();return h?`<div class="shop-ads">${h}</div>`:''};
+  const shopHTML=kind=>{const h=shopInner(kind);return h?`<div class="shop-ads" data-kind="${kind||''}">${h}</div>`:''};
   document.addEventListener('click',async e=>{
     const b=e.target.closest&&e.target.closest('[data-ad]');if(!b||b.disabled)return;
     b.disabled=true;await claim(b.dataset.ad);
-    const box=document.querySelector('.shop-ads');if(box)box.outerHTML=shopHTML();updWalletUI();
+    const box=document.querySelector('.shop-ads');if(box)box.outerHTML=shopHTML(box.dataset.kind);updWalletUI();if(typeof CANDY!=='undefined'&&CANDY.ui)CANDY.ui();
   });
   // 기기 간 합치기: 같은 날이면 종류별로 큰 쪽, 날짜가 다르면 최근 날짜
   function merge(a,b){
