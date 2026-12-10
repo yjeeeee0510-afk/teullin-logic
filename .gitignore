@@ -5,3 +5,4 @@ tools/ai_art/out/
 tools/matting/out/
 __pycache__/
 *.pyc
+tools/matting/out83/

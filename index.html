@@ -2011,27 +2011,28 @@ const FX=(function(){
 const SW=800,SH=600,HORIZON=340;
 // 지역별 그림 (직접 그린 그림). zone: 0 아주 쉬움(꽃 언덕) 1 쉬움(푸른 바다) 2 보통(눈 덮인 산) 3 어려움(별빛 하늘)
 const REGION_THEMES=[
-  {name:'꽃 언덕',zone:0,bg:'flowerhill',lights:['sun'],sky:['puffA','puffB','puffC','butterfly','kite'],
-   back:['windmill','cottageRed','cottageBlue','cottagePurple','blossomPink','blossomWhite','blossomYellow','treeRound','windmill','blossomPink'],
-   front:['flowersPink','flowersYellow','flowersBlue','flowersWhite','tulipRed','tulipYellow','tulipPurple','mushroomRed','fenceWhite','beehive','hayBale']},
-  {name:'푸른 바다',zone:1,bg:'beach',backDY:44,lights:['sun'],sky:['puffA','puffB','puffC','gull','gull'],
+  {name:'꽃 언덕',zone:0,bg:'flowerhill',bg2:'flowerhill2',lights:['sun'],sky:['puffA','puffB','puffC','butterfly','kite'],
+   back:['windmill','cottageRed','cottageBlue','cottagePurple','blossomPink','blossomWhite','blossomYellow','treeRound','windmill','blossomPink','gazeboWhite','gazeboPink','wellStone','scarecrow'],
+   front:['flowersPink','flowersYellow','flowersBlue','flowersWhite','tulipRed','tulipYellow','tulipPurple','mushroomRed','fenceWhite','beehive','hayBale','sunflowerTall','watercanGreen','watercanRed','wheelbarrow','birdbath','picnicBasket','teaSet']},
+  {name:'푸른 바다',zone:1,bg:'beach',bg2:'beach2',backDY:44,lights:['sun'],sky:['puffA','puffB','puffC','gull','gull'],
    back:['lighthouse','beachHutBlue','beachHutPink','beachHutMint','palmA','palmB','palmA','palmB','lighthouse'],
-   front:['umbrellaRed','umbrellaBlue','umbrellaYellow','sandcastle','shellPink','shellWhite','starfishOrange','starfishPink','crab','bucketBlue','bucketGreen','swimRing']},
-  {name:'눈 덮인 산',zone:2,bg:'snowmount',lights:['sun','moonFull'],sky:['puffA','puffB','puffC'],
-   back:['cabinRed','cabinBrown','cabinGreen','igloo','pineSnowA','pineSnowB','pineSnowC','pineSnowA','igloo'],
-   front:['snowmanRed','snowmanBlue','snowmanGreen','penguin','penguin','sled','snowBush','iceBlue','icePurple','snowballs','skiSign']},
-  {name:'별빛 하늘',zone:3,bg:'nightsky',lights:['planetRing','starBig','moonCrescent'],sky:['starBig','starWish','planetRing','planetSmall','cloudNight','starWish'],night:true,
-   back:['castleLilac','castleBlue','castlePink','observatory','lampYellow','lampBlue','treeNightPurple','treeNightTeal','lampYellow'],
-   front:['glowMushBlue','glowMushPink','glowMushGreen','gemPurple','gemBlue','gemPink','lanternOrange','lanternPink','bushNight','owlPost']},
-  {name:'하늘섬',zone:4,bg:'skyisland',backDY:22,lights:['sun','skyWhale','airship'],sky:['balloonRed','balloonBlue','kiteYellow','kiteGreen','airship','skyWhale','skyCloudA','skyCloudB','skyCloudC','skyCloudD','skyCloudE','skyCloudF'],
-   back:['skyHouse','bellTower','skyTree','rainbowBridge','weatherVane','birdHouse','skyHouse','skyTree','bellTower'],
-   front:['featherGold','featherPurple','starJar','pinwheelPink','pinwheelBlue','wingMail','featherGold','pinwheelPink','starJar']},
-  {name:'천국',zone:5,bg:'heaven',backDY:24,lights:['sunHeaven','sunHeaven','doveWhite'],sky:['doveWhite','haloGold','haloPink','goldCloudA','goldCloudB','flyCloudB','doveWhite'],
-   back:['heavenGate','chapelGold','chapelBlue','chapelPink','lightTreeGold','lightTreeWhite','fountainLight','heavenGate','lightTreeGold'],
-   front:['harpGold','harpSilver','chimeGold','chimeSilver','cloudBench','lilyWhite','lilyGold','lilyPink','featherWhite','featherBlue','candleLight','lanternHeaven','stairCloud']}
+   front:['umbrellaRed','umbrellaBlue','umbrellaYellow','sandcastle','shellPink','shellWhite','starfishOrange','starfishPink','crab','bucketBlue','bucketGreen','swimRing','boatRow','buoyRed','fishBarrel','pierPost','anchorBlue','anchorGold','surfboardYellow','treasureChest','turtleSea']},
+  {name:'눈 덮인 산',zone:2,bg:'snowmount',bg2:'snowmount2',lights:['sun','moonFull'],sky:['puffA','puffB','puffC'],
+   back:['cabinRed','cabinBrown','cabinGreen','igloo','pineSnowA','pineSnowB','pineSnowC','pineSnowA','igloo','snowCabinBlue'],
+   front:['snowmanRed','snowmanBlue','snowmanGreen','penguin','penguin','sled','snowBush','iceBlue','icePurple','snowballs','skiSign','lanternIce','polarBear','sledRed','sledBlue','skisCrossed','hotCocoa','snowGlobe']},
+  {name:'별빛 하늘',zone:3,bg:'nightsky',bg2:'nightsky2',lights:['planetRing','starBig','moonCrescent'],sky:['starBig','starWish','planetRing','planetSmall','cloudNight','starWish'],night:true,
+   back:['castleLilac','castleBlue','castlePink','observatory','lampYellow','lampBlue','treeNightPurple','treeNightTeal','lampYellow','starLampPost','telescope'],
+   front:['glowMushBlue','glowMushPink','glowMushGreen','gemPurple','gemBlue','gemPink','lanternOrange','lanternPink','bushNight','owlPost','crystalBall','crystalBallTeal','rocketToy','rocketToyBlue','owlSleep','magicBook','cometJar','moonSwing','musicBox','hourglass']},
+  {name:'하늘섬',zone:4,bg:'skyisland',bg2:'skyisland2',backDY:22,lights:['sun','skyWhale','airship'],sky:['balloonRed','balloonBlue','kiteYellow','kiteGreen','airship','skyWhale','skyCloudA','skyCloudB','skyCloudC','skyCloudD','skyCloudE','skyCloudF','hotAirBalloonSmall','kitePurple','kiteOrange','floatingRock'],
+   back:['skyHouse','bellTower','skyTree','rainbowBridge','weatherVane','birdHouse','skyHouse','skyTree','bellTower','cloudCastle','rainbowArch'],
+   front:['featherGold','featherPurple','starJar','pinwheelPink','pinwheelBlue','wingMail','featherGold','pinwheelPink','starJar','cloudSheep','windChime','featherQuill']},
+  {name:'천국',zone:5,bg:'heaven',bg2:'heaven2',backDY:24,lights:['sunHeaven','sunHeaven','doveWhite'],sky:['doveWhite','haloGold','haloPink','goldCloudA','goldCloudB','flyCloudB','doveWhite'],
+   back:['heavenGate','chapelGold','chapelBlue','chapelPink','lightTreeGold','lightTreeWhite','fountainLight','heavenGate','lightTreeGold','pearlGate','lightTree2','lightTree2Pink','starFountain'],
+   front:['harpGold','harpSilver','chimeGold','chimeSilver','cloudBench','lilyWhite','lilyGold','lilyPink','featherWhite','featherBlue','candleLight','lanternHeaven','stairCloud','haloStand','cherubStatue','angelBell','angelBellSilver','lyreHarp','giftBoxGold','giftBoxBlue']}
 ];
 // 새 그림 크기(그림 속 높이, 최소~최대)
-const ART_H={heavenGate:[150,172],chapelGold:[118,136],chapelBlue:[118,136],chapelPink:[118,136],lightTreeGold:[150,175],lightTreeWhite:[150,175],fountainLight:[96,112],harpGold:[64,76],harpSilver:[64,76],chimeGold:[52,62],chimeSilver:[52,62],cloudBench:[50,60],lilyWhite:[50,60],lilyGold:[50,60],lilyPink:[50,60],featherWhite:[54,62],featherBlue:[54,62],candleLight:[50,58],lanternHeaven:[56,66],stairCloud:[64,76],doveWhite:[48,58],haloGold:[30,38],haloPink:[30,38],sunHeaven:[88,100],goldCloudA:[46,58],goldCloudB:[46,58],flyCloudB:[34,44],windmill:[190,215],cottageRed:[115,135],cottageBlue:[115,135],cottagePurple:[115,135],blossomPink:[165,195],blossomWhite:[165,195],blossomYellow:[165,195],treeRound:[150,175],
+const ART_H={gazeboWhite:[120,138],gazeboPink:[120,138],wellStone:[96,110],scarecrow:[100,116],sunflowerTall:[70,82],watercanGreen:[42,50],watercanRed:[42,50],wheelbarrow:[50,60],birdbath:[58,68],picnicBasket:[44,52],teaSet:[40,48],boatRow:[44,54],buoyRed:[52,62],fishBarrel:[48,58],pierPost:[56,66],anchorBlue:[56,66],anchorGold:[56,66],surfboardYellow:[80,92],treasureChest:[46,56],turtleSea:[38,46],snowCabinBlue:[115,135],lanternIce:[50,58],polarBear:[56,66],sledRed:[40,48],sledBlue:[40,48],skisCrossed:[66,76],hotCocoa:[38,46],snowGlobe:[46,54],starLampPost:[120,140],telescope:[90,104],crystalBall:[46,54],crystalBallTeal:[46,54],rocketToy:[58,68],rocketToyBlue:[58,68],owlSleep:[50,58],magicBook:[40,48],cometJar:[44,52],moonSwing:[70,82],musicBox:[42,50],hourglass:[48,56],cloudCastle:[120,138],rainbowArch:[66,78],hotAirBalloonSmall:[66,78],kitePurple:[58,68],kiteOrange:[58,68],floatingRock:[48,58],cloudSheep:[50,60],windChime:[64,74],featherQuill:[50,58],pearlGate:[118,136],lightTree2:[150,175],lightTree2Pink:[150,175],starFountain:[96,112],haloStand:[56,66],cherubStatue:[60,70],angelBell:[48,56],angelBellSilver:[48,56],lyreHarp:[60,70],giftBoxGold:[44,52],giftBoxBlue:[44,52],
+  heavenGate:[150,172],chapelGold:[118,136],chapelBlue:[118,136],chapelPink:[118,136],lightTreeGold:[150,175],lightTreeWhite:[150,175],fountainLight:[96,112],harpGold:[64,76],harpSilver:[64,76],chimeGold:[52,62],chimeSilver:[52,62],cloudBench:[50,60],lilyWhite:[50,60],lilyGold:[50,60],lilyPink:[50,60],featherWhite:[54,62],featherBlue:[54,62],candleLight:[50,58],lanternHeaven:[56,66],stairCloud:[64,76],doveWhite:[48,58],haloGold:[30,38],haloPink:[30,38],sunHeaven:[88,100],goldCloudA:[46,58],goldCloudB:[46,58],flyCloudB:[34,44],windmill:[190,215],cottageRed:[115,135],cottageBlue:[115,135],cottagePurple:[115,135],blossomPink:[165,195],blossomWhite:[165,195],blossomYellow:[165,195],treeRound:[150,175],
   hayBale:[52,62],beehive:[70,82],flowersPink:[42,52],flowersYellow:[42,52],flowersBlue:[42,52],flowersWhite:[42,52],tulipRed:[60,72],tulipYellow:[60,72],tulipPurple:[60,72],mushroomRed:[46,56],fenceWhite:[46,54],
   lighthouse:[200,225],beachHutBlue:[110,130],beachHutPink:[110,130],beachHutMint:[110,130],palmA:[185,210],palmB:[185,210],
   umbrellaRed:[95,110],umbrellaBlue:[95,110],umbrellaYellow:[95,110],sandcastle:[72,84],shellPink:[34,40],shellWhite:[34,40],starfishOrange:[38,44],starfishPink:[38,44],crab:[40,48],bucketBlue:[50,58],bucketGreen:[50,58],swimRing:[36,44],
@@ -2044,18 +2045,20 @@ const ART_H={heavenGate:[150,172],chapelGold:[118,136],chapelBlue:[118,136],chap
   glowMushBlue:[50,58],glowMushPink:[50,58],glowMushGreen:[50,58],gemPurple:[56,66],gemBlue:[56,66],gemPink:[56,66],lanternOrange:[52,60],lanternPink:[52,60],bushNight:[40,48],owlPost:[84,96],
   puffA:[50,66],puffB:[46,60],puffC:[54,70],butterfly:[32,40],kite:[70,80],gull:[22,28],moonCrescent:[70,80],starBig:[46,54],starWish:[44,50],planetRing:[56,64],planetSmall:[46,54],cloudNight:[44,54]};
 // 좌우를 뒤집으면 달라 보이는 그림만 '뒤집기' 문제로 씀
-const ART_FLIP=new Set(['harpGold','harpSilver','featherWhite','featherBlue','stairCloud','doveWhite','cloudBench','candleLight','lilyWhite','lilyGold','lilyPink','fountainLight','windmill','cottageRed','cottageBlue','cottagePurple','beehive','hayBale','mushroomRed','butterfly','palmA','palmB','beachHutBlue','beachHutPink','beachHutMint','umbrellaRed','umbrellaBlue','umbrellaYellow','bucketBlue','bucketGreen','gull','cabinRed','cabinBrown','cabinGreen','sled','skiSign','snowBush','observatory','glowMushBlue','glowMushPink','glowMushGreen','owlPost','planetRing','moonCrescent','cloudNight',
+const ART_FLIP=new Set(['wellStone','wheelbarrow','birdbath','watercanGreen','watercanRed','boatRow','buoyRed','pierPost','treasureChest','turtleSea','snowCabinBlue','polarBear','sledRed','sledBlue','hotCocoa','telescope','moonSwing','cometJar','cloudSheep','kitePurple','kiteOrange','featherQuill','cherubStatue','teaSet','picnicBasket','musicBox',
+  'harpGold','harpSilver','featherWhite','featherBlue','stairCloud','doveWhite','cloudBench','candleLight','lilyWhite','lilyGold','lilyPink','fountainLight','windmill','cottageRed','cottageBlue','cottagePurple','beehive','hayBale','mushroomRed','butterfly','palmA','palmB','beachHutBlue','beachHutPink','beachHutMint','umbrellaRed','umbrellaBlue','umbrellaYellow','bucketBlue','bucketGreen','gull','cabinRed','cabinBrown','cabinGreen','sled','skiSign','snowBush','observatory','glowMushBlue','glowMushPink','glowMushGreen','owlPost','planetRing','moonCrescent','cloudNight',
   'skyHouse','skyTree','rainbowBridge','weatherVane','birdHouse','featherGold','featherPurple','pinwheelPink','pinwheelBlue','kiteYellow','kiteGreen','airship','skyWhale','skyCloudA','skyCloudB','skyCloudC','skyCloudD','skyCloudE','skyCloudF']);
 // 흰색·회색이라 색을 바꿔도 티가 안 나는 그림은 '색 바꾸기' 문제에서 뺌
-const ART_NOCOLOR=/^cloud|^moon|^puff|^gull$|^igloo$|^snowballs$|^fenceWhite$|^shellWhite$|^skyCloud|^goldCloud|^flyCloud|^cloudBench$|^stairCloud$|^doveWhite$|^heavenGate$/;
+const ART_NOCOLOR=/^cloud|^moon|^puff|^gull$|^igloo$|^snowballs$|^fenceWhite$|^shellWhite$|^skyCloud|^goldCloud|^flyCloud|^cloudBench$|^stairCloud$|^doveWhite$|^heavenGate$|^angelBellSilver$|^cherubStatue$/;
 // 지역마다 쓰는 그림 묶음 (아주 쉬움·보통은 예전 그림도 번갈아 씀)
-const BG_JPG=new Set(['flowerhill','beach','snowmount','nightsky','skyisland','heaven']);
+const BG_JPG=new Set(['flowerhill','beach','snowmount','nightsky','skyisland','heaven','flowerhill2','beach2','snowmount2','nightsky2','skyisland2','heaven2']);
 const ZONE_THEME_NAMES=[['꽃 언덕','초원 마을'],['푸른 바다'],['눈 덮인 산','눈 덮인 들판'],['별빛 하늘'],['하늘섬']];
 // 예전 Kenney 그림 테마는 4.2에서 지움 — 지역 그림(REGION_THEMES)만 씀
 const THEMES=[];
 THEMES.push(...REGION_THEMES);
 const themeFor=r=>{const names=ZONE_THEME_NAMES[Math.min(ZONE_THEME_NAMES.length-1,zoneOf(r))],n=names[(Math.max(1,r)-1)%names.length];return THEMES.find(t=>t.name===n)||THEMES[0]};
 const GROUPS=[
+  ['gazeboWhite','gazeboPink'],['watercanGreen','watercanRed'],['anchorBlue','anchorGold'],['sledRed','sledBlue'],['crystalBall','crystalBallTeal'],['rocketToy','rocketToyBlue'],['kitePurple','kiteOrange'],['angelBell','angelBellSilver'],['lightTree2','lightTree2Pink'],['giftBoxGold','giftBoxBlue'],
   ['chapelGold','chapelBlue','chapelPink'],['lightTreeGold','lightTreeWhite'],['harpGold','harpSilver'],['chimeGold','chimeSilver'],['lilyWhite','lilyGold','lilyPink'],['featherWhite','featherBlue'],['haloGold','haloPink'],
   ['sun','moonFull'],['cottageRed','cottageBlue','cottagePurple'],['blossomPink','blossomWhite','blossomYellow'],['flowersPink','flowersYellow','flowersBlue','flowersWhite'],['tulipRed','tulipYellow','tulipPurple'],['beachHutBlue','beachHutPink','beachHutMint'],['palmA','palmB'],['umbrellaRed','umbrellaBlue','umbrellaYellow'],['shellPink','shellWhite'],['starfishOrange','starfishPink'],['bucketBlue','bucketGreen'],['cabinRed','cabinBrown','cabinGreen'],['pineSnowA','pineSnowB','pineSnowC'],['snowmanRed','snowmanBlue','snowmanGreen'],['iceBlue','icePurple'],['castleLilac','castleBlue','castlePink'],['lampYellow','lampBlue'],['treeNightPurple','treeNightTeal'],['glowMushBlue','glowMushPink','glowMushGreen'],['gemPurple','gemBlue','gemPink'],['lanternOrange','lanternPink'],['puffA','puffB','puffC'],['starBig','starWish'],['planetRing','planetSmall'],['moonCrescent','moonFull'],['balloonRed','balloonBlue'],['kiteYellow','kiteGreen'],['pinwheelPink','pinwheelBlue'],['featherGold','featherPurple'],['skyHouse','bellTower'],['skyCloudA','skyCloudB','skyCloudC','skyCloudD','skyCloudE','skyCloudF']
 ];
@@ -2080,7 +2083,7 @@ function spriteH(n,r){
   return 80;
 }
 // 새로 자른 물건 그림은 WebP(부드러운 테두리), 예전 그림은 PNG
-const SPR_WEBP=new Set(["heavenGate","chapelGold","chapelBlue","chapelPink","lightTreeGold","lightTreeWhite","harpGold","harpSilver","fountainLight","chimeGold","chimeSilver","cloudBench","lilyWhite","lilyGold","lilyPink","featherWhite","featherBlue","candleLight","doveWhite","haloGold","haloPink","sunHeaven","lanternHeaven","stairCloud","pebHeavenA","pebHeavenB","pebHeavenC","pebHeavenD","goldCloudA","goldCloudB","flyCloudA","flyCloudB","pegCarriageTop","dockFlower","dockSea","dockSnow","dockNight","dockSky","dockHeaven","decoFlowerA","decoFlowerB","decoSeaA","decoSeaB","decoSnowA","decoSnowB","decoNightA","decoNightB","decoSkyA","decoSkyB","decoHeavenA","decoHeavenB","skyHouse","bellTower","skyTree","rainbowBridge","weatherVane","birdHouse","featherGold","featherPurple","starJar","pinwheelPink","pinwheelBlue","wingMail","balloonRed","balloonBlue","kiteYellow","kiteGreen","airship","skyWhale","skyCloudA","skyCloudB","skyCloudC","skyCloudD","skyCloudE","skyCloudF","pebCloudA","pebCloudB","pebCloudC","pebCloudD","wingShip","beachHutBlue", "beachHutMint", "beachHutPink", "beehive", "blossomPink", "blossomWhite", "blossomYellow", "boatBlue", "boatOrange", "boatPurple", "bucketBlue", "bucketGreen", "buoy", "bushNight", "butterfly", "cabinBrown", "cabinGreen", "cabinRed", "castleBlue", "castleLilac", "castlePink", "cloudNight", "cottageBlue", "cottagePurple", "cottageRed", "crab", "dock", "fenceWhite", "fish", "flowersBlue", "flowersPink", "flowersWhite", "flowersYellow", "gemBlue", "gemPink", "gemPurple", "glowMushBlue", "glowMushGreen", "glowMushPink", "gull", "hayBale", "iceBlue", "icePurple", "igloo", "kite", "lampBlue", "lampYellow", "lanternOrange", "lanternPink", "lighthouse", "moonCrescent", "moonFull", "mushroomRed", "observatory", "owlPost", "palmA", "palmB", "penguin", "pineSnowA", "pineSnowB", "pineSnowC", "planetRing", "planetSmall", "puffA", "puffB", "puffC", "rockBig", "rockMid", "rockSmall", "sandcastle", "shellPink", "shellWhite", "skiSign", "sled", "snowBush", "snowballs", "snowmanBlue", "snowmanGreen", "snowmanRed", "starBig", "starWish", "starfishOrange", "starfishPink", "sun", "swimRing", "treeNightPurple", "treeNightTeal", "treeRound", "tulipPurple", "tulipRed", "tulipYellow", "umbrellaBlue", "umbrellaRed", "umbrellaYellow", "windmill"]);
+const SPR_WEBP=new Set(["gazeboWhite","gazeboPink","wellStone","wheelbarrow","scarecrow","birdbath","sunflowerTall","watercanGreen","watercanRed","boatRow","buoyRed","fishBarrel","pierPost","anchorBlue","anchorGold","surfboardYellow","treasureChest","turtleSea","snowCabinBlue","lanternIce","polarBear","sledRed","sledBlue","skisCrossed","hotCocoa","snowGlobe","telescope","crystalBall","crystalBallTeal","starLampPost","moonSwing","rocketToy","rocketToyBlue","owlSleep","magicBook","cometJar","hotAirBalloonSmall","cloudSheep","windChime","kitePurple","kiteOrange","floatingRock","featherQuill","cloudCastle","rainbowArch","angelBell","angelBellSilver","lyreHarp","haloStand","pearlGate","lightTree2","lightTree2Pink","starFountain","cherubStatue","giftBoxGold","giftBoxBlue","teaSet","picnicBasket","musicBox","hourglass","heavenGate","chapelGold","chapelBlue","chapelPink","lightTreeGold","lightTreeWhite","harpGold","harpSilver","fountainLight","chimeGold","chimeSilver","cloudBench","lilyWhite","lilyGold","lilyPink","featherWhite","featherBlue","candleLight","doveWhite","haloGold","haloPink","sunHeaven","lanternHeaven","stairCloud","pebHeavenA","pebHeavenB","pebHeavenC","pebHeavenD","goldCloudA","goldCloudB","flyCloudA","flyCloudB","pegCarriageTop","dockFlower","dockSea","dockSnow","dockNight","dockSky","dockHeaven","decoFlowerA","decoFlowerB","decoSeaA","decoSeaB","decoSnowA","decoSnowB","decoNightA","decoNightB","decoSkyA","decoSkyB","decoHeavenA","decoHeavenB","skyHouse","bellTower","skyTree","rainbowBridge","weatherVane","birdHouse","featherGold","featherPurple","starJar","pinwheelPink","pinwheelBlue","wingMail","balloonRed","balloonBlue","kiteYellow","kiteGreen","airship","skyWhale","skyCloudA","skyCloudB","skyCloudC","skyCloudD","skyCloudE","skyCloudF","pebCloudA","pebCloudB","pebCloudC","pebCloudD","wingShip","beachHutBlue", "beachHutMint", "beachHutPink", "beehive", "blossomPink", "blossomWhite", "blossomYellow", "boatBlue", "boatOrange", "boatPurple", "bucketBlue", "bucketGreen", "buoy", "bushNight", "butterfly", "cabinBrown", "cabinGreen", "cabinRed", "castleBlue", "castleLilac", "castlePink", "cloudNight", "cottageBlue", "cottagePurple", "cottageRed", "crab", "dock", "fenceWhite", "fish", "flowersBlue", "flowersPink", "flowersWhite", "flowersYellow", "gemBlue", "gemPink", "gemPurple", "glowMushBlue", "glowMushGreen", "glowMushPink", "gull", "hayBale", "iceBlue", "icePurple", "igloo", "kite", "lampBlue", "lampYellow", "lanternOrange", "lanternPink", "lighthouse", "moonCrescent", "moonFull", "mushroomRed", "observatory", "owlPost", "palmA", "palmB", "penguin", "pineSnowA", "pineSnowB", "pineSnowC", "planetRing", "planetSmall", "puffA", "puffB", "puffC", "rockBig", "rockMid", "rockSmall", "sandcastle", "shellPink", "shellWhite", "skiSign", "sled", "snowBush", "snowballs", "snowmanBlue", "snowmanGreen", "snowmanRed", "starBig", "starWish", "starfishOrange", "starfishPink", "sun", "swimRing", "treeNightPurple", "treeNightTeal", "treeRound", "tulipPurple", "tulipRed", "tulipYellow", "umbrellaBlue", "umbrellaRed", "umbrellaYellow", "windmill"]);
 const sprPath=n=>`img/sprites/${n}.${SPR_WEBP.has(n)?'webp':'png'}`;
 const ART={bg:{},spr:{}};
 let artReady=null;
@@ -2094,7 +2097,7 @@ const DETAIL_READY=new Set([]);
 function ensureArt(){
   if(artReady)return artReady;
   const names=new Set();GROUPS.forEach(g=>g.forEach(n=>names.add(n)));THEMES.forEach(t=>[...t.back,...t.front,...t.lights].forEach(n=>names.add(n)));
-  const jobs=[...new Set(THEMES.map(t=>t.bg))].map(b=>loadImg(`img/scenes/${b}.${BG_JPG.has(b)?'jpg':'png'}`).then(im=>ART.bg[b]=im));
+  const jobs=[...new Set(THEMES.flatMap(t=>t.bg2?[t.bg,t.bg2]:[t.bg]))].map(b=>loadImg(`img/scenes/${b}.${BG_JPG.has(b)?'jpg':'png'}`).then(im=>ART.bg[b]=im));
   REGION_THEMES.forEach(t=>t.sky.forEach(n=>names.add(n)));
   DETAIL_READY.forEach(n=>names.add(n+'X'));
   names.forEach(n=>jobs.push(loadImg(sprPath(n)).then(im=>ART.spr[n]=im)));
@@ -2108,7 +2111,8 @@ function mixTheme(seed,bias){
   const r=rng(seed^0x5bd1e995),bgT=(bias>0&&r()<bias)?pick(r,REGION_THEMES.filter(t=>PLAIN_BG.includes(t.bg))):pick(r,REGION_THEMES);
   const others=shuffle(r,REGION_THEMES.filter(t=>t!==bgT&&(bgT.night||!t.night))).slice(0,2),pool=[bgT,...others];
   const uniq=a=>[...new Set(a)];
-  return {name:pool.map(t=>t.name).join(' · '),zone:bgT.zone,bg:bgT.bg,backDY:bgT.backDY,night:bgT.night,lights:bgT.lights,
+  const bg=bgT.bg2&&r()<0.5?bgT.bg2:bgT.bg;   // 8.3: 지역마다 배경 2장 중 하나
+  return {name:pool.map(t=>t.name).join(' · '),zone:bgT.zone,bg,backDY:bgT.backDY,night:bgT.night,lights:bgT.lights,
     sky:bgT.night?bgT.sky:uniq(pool.flatMap(t=>t.sky)),back:uniq(pool.flatMap(t=>t.back)),front:uniq(pool.flatMap(t=>t.front))};
 }
 // tall: 퍼즐용 정사각형 그림(1:1)(가운데 JIG_X~JIG_X+JIG_W만 잘라 씀) — 물건을 그 띠 안에만 놓음
@@ -2121,6 +2125,7 @@ function makeScene(seed,tall,bias){
   const sky=shuffle(r,tall?[pick(r,theme.lights),'c','c']:[pick(r,theme.lights),'c','c','c']);
   sky.forEach((t,i)=>{let x=tall?X0+90+i*210+(r()*40-20):100+i*200+(r()*60-30);
     if(!tall&&theme.bg==='nightsky'&&x<300)x+=180;  // 배경의 보름달(왼쪽 위)과 겹치지 않게
+    if(!tall&&theme.bg==='nightsky2'&&x>540)x-=200;  // nightsky2는 보름달이 오른쪽 위
     if(t==='c')add(theme.sky?pick(r,theme.sky):'cloud'+(1+Math.floor(r()*8)),x,95+r()*110,'sky');
     else add(t,x,120+r()*40,'sky');});
   // 뒷줄: 지평선 위 건물·큰 나무 5개
@@ -2198,9 +2203,10 @@ function partTinted(name,k,deg){
   partCache.set(key,c);return c;
 }
 // 땅에 닿는 부드러운 그림자 색 (지역 땅색에 맞춤)
-const SHADOW_COL={flowerhill:'28,70,12',beach:'130,85,25',snowmount:'70,95,150',nightsky:'15,5,50',skyisland:'120,100,180',heaven:'170,130,90'};
+const SHADOW_COL={flowerhill:'28,70,12',beach:'130,85,25',snowmount:'70,95,150',nightsky:'15,5,50',skyisland:'120,100,180',heaven:'170,130,90',
+  flowerhill2:'28,70,12',beach2:'28,70,12',snowmount2:'70,95,150',nightsky2:'20,50,20',skyisland2:'28,70,12',heaven2:'170,130,90'};
 function drawShadow(ctx,o,b,sc){
-  const c=SHADOW_COL[sc.theme.bg]||'0,0,0',a=sc.theme.bg==='nightsky'?.55:sc.theme.bg==='snowmount'?.42:.45;
+  const c=SHADOW_COL[sc.theme.bg]||'0,0,0',a=/^nightsky/.test(sc.theme.bg)?.55:/^snowmount/.test(sc.theme.bg)?.42:.45;
   const r=Math.max(12,Math.min(b.w*.58,b.h*1.1));
   ctx.save();ctx.translate(o.x,o.y-2);ctx.scale(1,.24);
   // 넓고 옅은 그림자 + 바로 아래 진한 접지 그림자
@@ -5186,7 +5192,7 @@ function openAvatar(){
 
 /* ---------- 패치 노트 (운영진만 봄) — 패치 번호를 올릴 때 맨 위에 한 줄 추가 ---------- */
 const PATCH_NOTES=[
-  ['8.3','2026-12-10','900라운드·과자 나라 상점 광고',['천국 지역이 900라운드까지 늘어났어요 (721~900)','구글 플레이 앱: 과자 나라 상점에서도 광고를 보고 쿠키 하트·힌트·방패를 받을 수 있어요 (하루 횟수는 본 게임과 함께 세요)']],
+  ['8.3','2026-12-10','900라운드·새 그림·과자 나라 상점 광고',['천국 지역이 900라운드까지 늘어났어요 (721~900)','틀린그림·퍼즐에 새 그림이 들어왔어요 (물건 60개·지역마다 배경 1장 더)','구글 플레이 앱: 과자 나라 상점에서도 광고를 보고 쿠키 하트·힌트·방패를 받을 수 있어요 (하루 횟수는 본 게임과 함께 세요)']],
   ['8.2','2026-12-04','코인 지킴이·로직 한 줄 칠하기·업데이트 안내',['코인을 서버에 안전하게 저장해요. 폰·컴퓨터를 같이 써도 코인이 예전 숫자로 돌아가지 않아요','네모네모 로직에서 끌어서 칠할 때 처음 움직인 방향(가로·세로) 한 줄로 곧게 칠해져요. 빨리 끌어도 사이 칸이 빠지지 않아요','꼭 필요한 업데이트가 나오면 앱을 켤 때 업데이트 창이 떠요 (업데이트해야 계속할 수 있어요, 게임 기록은 그대로)']],
   ['8.1','2026-12-02','출석 코인과 새 광고',['하루 첫 접속 때 출석 코인 20개를 받아요 (구글 플레이 앱에서는 광고를 보면 40개)','상점에서 광고를 보고 방패를 받을 수 있어요 (하루 2번, 구글 플레이 앱)','꾸미기에서 광고를 보고 아직 안 산 꾸미기를 오늘 하루 써 볼 수 있어요 (구글 플레이 앱)','오늘의 과자를 처음 완성하면 광고를 보고 보너스 50코인 (구글 플레이 앱)','구글 플레이 앱: 라운드 화면 아래 띠 광고, 클리어 5번에 한 번 전면 광고 (처음 30라운드 제외)']],
   ['8.0','2026-12-02','화면이 단순해졌어요',['지도가 라운드 번호 칸으로 바뀌었어요. 가운데 큰 "이어하기" 버튼으로 바로 이어서 할 수 있어요','지역 마지막 라운드를 깨면 다음 지역이 바로 열려요 (별 70% 조건·배 이동 장면 없음)','하트는 시작할 때 쓰지 않고, 실패했을 때만 1개 줄어요 (과자 나라 쿠키 하트도 같아요)','업적·꾸미기는 프로필을 누르면 있어요','과자 나라도 같은 화면이 되었고, "퍼즐 나라" 버튼으로 본 게임에 돌아가요','실패 후 이어하기·코인 2배 광고는 없어졌어요']],
