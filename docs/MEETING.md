@@ -112,4 +112,4 @@
 - **패치 6.6 구현 완료(2026-11-12)**: 브랜치 `patch-6.6`에서 ①~⑩ 구현·확인 후 `main` 병합. 남은 일: ① 서버 SQL(`supabase/changes.sql` 2026-11-12 구간)을 사용자가 SQL Editor에서 실행 ② 지팀장 그림 35번(`art-src/GPT-전달본.md`) → 오는 대로 교체(`PAIRS_READY`·`BADGE_IMG`·과자 칸·배·물보라·소품·받침·배경) ③ APK/AAB(서명 키 필요, `version.json`·`download/`는 새 앱을 만들 때 올림). 결정에서 빠진 것: 말풍선·배 스킨·칠한 칸 색·광고(프로모션 때).
 
 - **2026-12-10 8.3 대기**: 과자 나라 상점 광고·천국 900라운드(서버 제한 900 적용 완료)는 작업 브랜치에 준비됨. 지팀장 틀린그림 새 그림(물건 X1~X10·배경 BG30~35, 요청서 `art-src/REQUEST-spot-8.3.md`)을 받아 검수·적용한 뒤 웹 main·앱 83으로 함께 출시(A-064).
-- **2026-12-10 8.3 출시(A-065)**: 새 그림(물건 60·배경 6) 승인 → 웹 main 반영, 앱 83(versionCode 83) APK(`download/teullinlogic.apk`·`version.json` code 83)·서명 AAB(`dist/teullinlogic-8.3-83-play.aab`, 대표님께 전달). **Play Console 업로드는 대표님**(83). 강제 업데이트 `min`·`minPlay`는 0 그대로(필요하면 따로 요청).
+- **2026-12-10 8.3 출시(A-065)**: 새 그림(물건 60·배경 6) 승인 → 웹 main 반영, 앱 83(versionCode 83) APK(`download/teullinlogic.apk`·`version.json` code 83)·서명 AAB(`dist/teullinlogic-8.3-83-play.aab`, 대표님께 전달). **Play Console 업로드는 대표님**(83). 강제 업데이트(A-066): `min`=83 적용(APK 82 이하는 업데이트 창), **`minPlay`는 Play 83 출시 확인 뒤 83으로 올릴 것**(지금 0).
