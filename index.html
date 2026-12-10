@@ -1465,7 +1465,7 @@ window.addEventListener('error',function(e){var w=document.getElementById('intro
     <p class="intro-warn" id="introWarn">게임이 아직 실행되지 않았어요. 미리보기 화면(파일 앱·카카오톡 등)에서는 게임이 동작하지 않으니 Safari나 Chrome 브라우저로 열어 주세요.</p>
   </div>
   <span class="intro-made" id="introMade">Made by 중독 게임사</span>
-  <span class="intro-ver" id="introVer" aria-label="패치 버전">패치 8.3</span>
+  <span class="intro-ver" id="introVer" aria-label="패치 버전">패치 8.4</span>
 </div>
 <div class="wrap">
   <header class="top">
@@ -3255,7 +3255,7 @@ function showMenu(){
   backpay();starBackpay();regenHints();updWalletUI();setTimeout(showBackpay,500);
   board.querySelectorAll('.lv-c').forEach(btn=>btn.addEventListener('click',e=>{const od=e.target.closest('.oth-dot');if(od){e.stopPropagation();NATIVE.buzz('tick');OTHERS.list(+od.dataset.r);return}if(!btn.classList.contains('lock')){NATIVE.buzz('tick');const p=FX.center(btn);FX.burst(p.x,p.y,{count:14,speed:5,ringR:40});openRoundSheet(+btn.dataset.r)}}));
   OTHERS.show();
-  if(!RANK.nick()&&!RANK.account()&&!store.get('sekan-nick-skip',false))setTimeout(()=>{if(!inGame&&!$('#sheet'))openNick(true)},700);else if(RANK.enabled&&RANK.pending())RANK.submitQuiet()
+  if(!RANK.nick()&&!QA)askNick();else if(RANK.enabled&&RANK.pending())RANK.submitQuiet()
   const map=$('#map'),cell=board.querySelector(`.lv-c[data-r="${cr}"]`);
   const toCur=()=>{if(cell)map.scrollTop=Math.max(0,map.scrollTop+cell.getBoundingClientRect().top-map.getBoundingClientRect().top-map.clientHeight*0.4)};
   toCur();requestAnimationFrame(toCur);
@@ -3480,7 +3480,7 @@ $('#gmMenu').addEventListener('click',openPause);
 $('#menuBtn').addEventListener('click',showMenu);
 // 안드로이드 뒤로 버튼: 창 닫기 → 게임 중이면 일시정지 메뉴 → 지도에선 앱 내리기
 window.__sekanBack=()=>{if(document.getElementById('updForce'))return true;   // 8.2 강제 업데이트 창은 뒤로 버튼으로 닫히지 않음
-  if(document.querySelector('#pfScreen.other')){pfClose();return true}if($('#sheet')){closeSheet();if(paused)resumeGame();return true}if(window.__pfBack&&window.__pfBack())return true;if(inGame){const b=$('#gmMenu');if(b&&!b.hidden&&b.offsetParent){b.click();return true}showMenu();return true}return false};
+  if(document.querySelector('#pfScreen.other')){pfClose();return true}if($('#sheet')){if($('#sheet').dataset.lock)return true;closeSheet();if(paused)resumeGame();return true}if(window.__pfBack&&window.__pfBack())return true;if(inGame){const b=$('#gmMenu');if(b&&!b.hidden&&b.offsetParent){b.click();return true}showMenu();return true}return false};
 
 let armed=false,armT;
 $('#resetBtn').addEventListener('click',()=>{
@@ -3592,7 +3592,7 @@ const CANDY=(function(){
     inGame=false;paused=false;stageToken++;running=false;elapsedFrozen=0;G=null;spot=null;
     document.body.classList.remove('game-mode','candy-play');document.body.classList.add('menu-mode','candy-mode');
     $('#veil').hidden=true;$('#track').hidden=true;$('#menuBtn').hidden=true;$('#pTools').innerHTML='';
-    MG.inject();regen();
+    MG.inject();regen();askNick();
     const c=C(),top=openTo(),cur=Math.min(MAXC,c.unlocked);
     const GEAR=UI('icoGear');
     const TROPHY=UI('icoTrophy');
@@ -4331,20 +4331,23 @@ function closeSheet(){const sh=$('#sheet');if(sh)sh.remove();if(paused)setTimeou
 function openSheet(html){
   closeSheet();const sh=document.createElement('div');sh.className='sheet';sh.id='sheet';
   sh.innerHTML=`<div class="card" role="dialog" aria-modal="true">${html}</div>`;
-  sh.addEventListener('click',e=>{if(e.target===sh)closeSheet()});
+  sh.addEventListener('click',e=>{if(e.target===sh&&!sh.dataset.lock)closeSheet()});
   document.body.appendChild(sh);return sh;
 }
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function askNick(){if(!RANK.nick()&&!QA)setTimeout(()=>{const it=$('#intro');if(!inGame&&!$('#sheet')&&!RANK.nick()&&(RANK.account()||!RANK.enabled)&&!(it&&!it.hidden&&!it.classList.contains('out')))openNick(true)},700)}   // 8.4 닉네임 필수(A-068)
 function openNick(first,after){
   const cur=RANK.nick();
   const sh=openSheet(`<div class="eyebrow">랭킹</div><h3>${first?'닉네임을 정해 주세요':'닉네임 바꾸기'}</h3>
-    <p class="lead">랭킹에 이 이름으로 표시돼요. 어떤 이름이든 좋아요. 비워 두면 귀여운 이름을 지어 드려요.</p>
+    <p class="lead">${first?'게임을 하려면 닉네임이 꼭 필요해요. ':''}랭킹에 이 이름으로 표시돼요. 1~30글자로 직접 써 주세요.</p>
     <input class="nick-in" id="nickIn" maxlength="30" autocomplete="off" placeholder="예: 퍼즐왕호랑이" value="${esc(cur)}">
     <p class="formmsg" id="nickMsg" aria-live="polite"></p>
-    <div class="row"><button class="btn primary" id="nickOk" type="button">${first?'시작하기':'저장'}</button><button class="btn" id="nickNo" type="button">${first?'나중에':'취소'}</button></div>`);
+    <div class="row"><button class="btn primary" id="nickOk" type="button">${first?'시작하기':'저장'}</button>${first?'':'<button class="btn" id="nickNo" type="button">취소</button>'}</div>`);
+  if(first)sh.dataset.lock='1';
   const inp=sh.querySelector('#nickIn'),msg=sh.querySelector('#nickMsg'),ok=sh.querySelector('#nickOk');
   setTimeout(()=>{try{inp.focus()}catch(e){}},50);
   const save=async()=>{
+    if(!inp.value.replace(/[\u0000-\u001f]/g,'').trim()){msg.textContent='닉네임을 써 주세요.';try{inp.focus()}catch(e){}return}
     ok.disabled=true;ok.textContent='저장 중…';msg.textContent='';
     const r=await RANK.setNick(inp.value);
     closeSheet();NATIVE.buzz('ok');profRefresh();
@@ -4354,7 +4357,7 @@ function openNick(first,after){
   };
   ok.addEventListener('click',save);
   inp.addEventListener('keydown',e=>{if(e.key==='Enter')save()});
-  sh.querySelector('#nickNo').addEventListener('click',()=>{if(first)store.set('sekan-nick-skip',true);closeSheet()});
+  const nn=sh.querySelector('#nickNo');if(nn)nn.addEventListener('click',closeSheet);
 }
 async function openRank(which){
   if(which!=='main'&&CANDY.isOn()){CANDY.openRank();return}
@@ -4826,7 +4829,7 @@ function openPrivacy(){
       <dl>
         <dt>수집 항목</dt><dd>구글 계정 이메일, 닉네임, 게임 기록(라운드·별·점수·클리어 횟수·시간)</dd>
         <dt>이용 목적</dt><dd>로그인, 랭킹 표시, 여러 기기에서 기록 이어하기</dd>
-        <dt>보관 기간</dt><dd>회원 탈퇴 때까지 보관하고, 탈퇴하면 바로 지워요.</dd>
+        <dt>보관 기간</dt><dd>회원 탈퇴 때까지 보관하고, 탈퇴하면 바로 지워요. 14일 넘게 게임을 하지 않으면 랭킹에서 숨겨지고, 운영진이 계정을 정리할 수 있어요.</dd>
         <dt>공개 범위</dt><dd>닉네임과 게임 기록은 랭킹에 공개돼요. 이메일은 공개되지 않아요. 닉네임은 설정에서 바꿀 수 있어요.</dd>
         <dt>저장 위치</dt><dd>클라우드 데이터베이스(Supabase)에 저장돼요. 구글 비밀번호는 이 게임이 받지 않아요.</dd>
       </dl>
@@ -5192,6 +5195,7 @@ function openAvatar(){
 
 /* ---------- 패치 노트 (운영진만 봄) — 패치 번호를 올릴 때 맨 위에 한 줄 추가 ---------- */
 const PATCH_NOTES=[
+  ['8.4','2026-12-10','닉네임 필수·오래 안 한 사람 정리',['로그인한 뒤 닉네임을 꼭 직접 정해야 게임을 할 수 있어요','14일 넘게 안 한 사람은 랭킹·순위 화면에서 숨겨져요(다시 하면 바로 보여요)','개인정보 안내에 정리 기준을 적었어요']],
   ['8.3','2026-12-10','900라운드·새 그림·과자 나라 상점 광고',['천국 지역이 900라운드까지 늘어났어요 (721~900)','틀린그림·퍼즐에 새 그림이 들어왔어요 (물건 60개·지역마다 배경 1장 더)','구글 플레이 앱: 과자 나라 상점에서도 광고를 보고 쿠키 하트·힌트·방패를 받을 수 있어요 (하루 횟수는 본 게임과 함께 세요)']],
   ['8.2','2026-12-04','코인 지킴이·로직 한 줄 칠하기·업데이트 안내',['코인을 서버에 안전하게 저장해요. 폰·컴퓨터를 같이 써도 코인이 예전 숫자로 돌아가지 않아요','네모네모 로직에서 끌어서 칠할 때 처음 움직인 방향(가로·세로) 한 줄로 곧게 칠해져요. 빨리 끌어도 사이 칸이 빠지지 않아요','꼭 필요한 업데이트가 나오면 앱을 켤 때 업데이트 창이 떠요 (업데이트해야 계속할 수 있어요, 게임 기록은 그대로)']],
   ['8.1','2026-12-02','출석 코인과 새 광고',['하루 첫 접속 때 출석 코인 20개를 받아요 (구글 플레이 앱에서는 광고를 보면 40개)','상점에서 광고를 보고 방패를 받을 수 있어요 (하루 2번, 구글 플레이 앱)','꾸미기에서 광고를 보고 아직 안 산 꾸미기를 오늘 하루 써 볼 수 있어요 (구글 플레이 앱)','오늘의 과자를 처음 완성하면 광고를 보고 보너스 50코인 (구글 플레이 앱)','구글 플레이 앱: 라운드 화면 아래 띠 광고, 클리어 5번에 한 번 전면 광고 (처음 30라운드 제외)']],
@@ -5284,7 +5288,7 @@ function openAdmin(){
     <p class="lead">운영진 아이디는 랭킹에 올라가지 않고, 1~${MAXR}라운드가 모두 열려 있어요. 아래 버튼으로 각 화면을 바로 볼 수 있어요.</p>
     <div class="adm-list">
       <b>화면</b>
-      <div class="adm-row">${g('intro','시작 화면')}${g('login','로그인')}${g('privacy','개인정보 동의')}${g('nick','닉네임')}${g('profile','프로필')}${g('avatar','프로필 사진')}${g('shop','상점')}${g('rank','랭킹')}${g('round','라운드 시작 창')}${g('patch','패치 노트')}${g('online','접속 중인 사람')}</div>
+      <div class="adm-row">${g('intro','시작 화면')}${g('login','로그인')}${g('privacy','개인정보 동의')}${g('nick','닉네임')}${g('profile','프로필')}${g('avatar','프로필 사진')}${g('shop','상점')}${g('rank','랭킹')}${g('round','라운드 시작 창')}${g('patch','패치 노트')}${g('online','접속 중인 사람')}${g('idle','안 하는 사람')}</div>
       <b>단계별 첫 라운드로 바로 시작</b>
       <div class="adm-row">${ZONES.map((Z,z)=>[0,1,2].map(t=>{const n=zLo(z)+t;return g('play'+n,`${Z.lvl} · ${STAGES[t].name}`)}).join('')).join('')}</div>
       <b>단계별 마지막 라운드로 바로 시작</b>
@@ -5313,6 +5317,7 @@ function openAdmin(){
     if(a==='rank'){closeSheet();openRank();return}
     if(a==='patch'){openPatchNotes();return}
     if(a==='online'){openOnline();return}
+    if(a==='idle'){openIdle();return}
     if(a==='round'){openRoundSheet(Math.max(1,P.unlocked));return}
     if(a.startsWith('play')){closeSheet();startRound(+a.slice(4));return}
     if(a.startsWith('fog')){closeSheet();const z=+a.slice(3);store.set('sekan-viewz',z-1);showMenu();travel(z-1,z);return}
@@ -5665,6 +5670,44 @@ function openOnline(){
   }
   load();timer=setInterval(load,10000);
 }
+function openIdle(){   // 8.4 운영진: 14일 넘게 안 한 사람 목록·정리 (A-068)
+  if(!isStaff())return;
+  const sh=openSheet(`<div class="eyebrow"><span class="adm-badge">운영진</span> 안 하는 사람</div><h3>14일 넘게 안 한 사람</h3>
+    <p class="lead" id="idSum">불러오는 중…</p>
+    <div class="row" id="idTools" hidden><button class="btn" type="button" id="idAllG">게스트 모두</button><button class="btn" type="button" id="idAll">모두</button><button class="btn" type="button" id="idNone">해제</button></div>
+    <ul class="on-list" id="idList"></ul>
+    <p class="formmsg" id="idMsg" aria-live="polite"></p>
+    <p class="rank-note">마지막 활동 = 로그인·게임 기록·접속 신호 중 가장 늦은 때. 지우면 아이디와 모든 기록(랭킹·진행·코인·우편)이 사라지고 되돌릴 수 없어요. 운영진 계정은 목록에 없어요. 14일 안 지난 사람은 지워지지 않아요.</p>
+    <div class="row"><button class="btn danger" type="button" id="idDel" disabled>고른 0명 지우기</button><button class="btn primary" type="button" id="idClose">닫기</button></div>`);
+  sh.querySelector('.card').classList.add('adm-card');
+  const $$=q=>sh.querySelector(q),pick=new Set();let rows=[],armed=false;
+  const days=t=>Math.floor((Date.now()-Date.parse(t))/86400000);
+  const draw=()=>{armed=false;const d=$$('#idDel');d.disabled=!pick.size;d.textContent=`고른 ${pick.size}명 지우기`;$$('#idList').querySelectorAll('input').forEach(i=>i.checked=pick.has(i.dataset.id))};
+  async function load(){
+    pick.clear();
+    try{rows=await RANK.rpc('admin_idle_users',{p_days:14})||[]}
+    catch(e){$$('#idSum').textContent=/not_admin|42501/.test(String(e&&(e.message||e.code)))?'대표 구글 계정으로 로그인해야 볼 수 있어요.':/PGRST202|404/.test(String(e&&(e.code||e.status||e.message)))?'서버 준비가 아직 안 됐어요.':RANK.explain(e);return}
+    const g=rows.filter(r=>r.is_guest).length;
+    $$('#idSum').innerHTML=rows.length?`<b>${rows.length}명</b> · 아이디 ${rows.length-g}명 · 게스트 ${g}명`:'14일 넘게 안 한 사람이 없어요.';
+    $$('#idTools').hidden=!rows.length;
+    $$('#idList').innerHTML=rows.map(r=>`<li class="ml"><label style="display:flex;gap:8px;align-items:center;width:100%"><input type="checkbox" data-id="${esc(r.id)}">
+      <span class="on-nm"><b>${esc(r.nickname||'(닉네임 없음)')}</b><small>${r.is_guest?'게스트':`아이디 ${esc(r.account||'')}`} · ${r.best_round|0}라운드 · ${days(r.last_at)}일 전</small></span></label></li>`).join('');
+    $$('#idList').querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{if(i.checked)pick.add(i.dataset.id);else pick.delete(i.dataset.id);draw()}));
+    draw();
+  }
+  $$('#idAllG').addEventListener('click',()=>{rows.forEach(r=>{if(r.is_guest)pick.add(r.id)});draw()});
+  $$('#idAll').addEventListener('click',()=>{rows.forEach(r=>pick.add(r.id));draw()});
+  $$('#idNone').addEventListener('click',()=>{pick.clear();draw()});
+  $$('#idClose').addEventListener('click',closeSheet);
+  $$('#idDel').addEventListener('click',async()=>{
+    const d=$$('#idDel');if(!pick.size)return;
+    if(!armed){armed=true;d.textContent=`정말 ${pick.size}명을 지울까요? 한 번 더 누르세요 (되돌릴 수 없어요)`;return}
+    d.disabled=true;d.textContent='지우는 중…';
+    try{const n=await RANK.rpc('admin_delete_users',{p_ids:[...pick]});$$('#idMsg').textContent=`${n|0}명을 지웠어요 ✓`;NATIVE.buzz('ok');await load()}
+    catch(e){$$('#idMsg').textContent=RANK.explain(e);draw()}
+  });
+  load();
+}
 function openSettings(){
   const acc=RANK.account();
   const sh=openSheet(`<div class="eyebrow">설정</div><h3>메뉴</h3>
@@ -5673,7 +5716,7 @@ function openSettings(){
       ${RANK.enabled?(acc?`<button class="btn" type="button" id="stOut">로그아웃</button>${acc.includes('@')?'<button class="btn" type="button" id="stClaim">기존 아이디 기록 가져오기</button>':''}`:`<button class="btn primary" type="button" id="stIn">로그인</button>`):''}
       <button class="btn" type="button" id="stNick">닉네임 ${RANK.nick()?'바꾸기 · '+esc(RANK.nick()):'정하기'}</button>
       <button class="btn" type="button" id="stSfx" data-sfx="none" aria-pressed="${SFX.on}">효과음 ${SFX.on?'켜짐 🔊':'꺼짐 🔇'}</button>
-      ${isStaff()?'<button class="btn adm-btn" type="button" id="stAdmin">운영진 도구 · 모든 화면 보기</button><button class="btn adm-btn" type="button" id="stPatch">운영진 · 패치 노트</button><button class="btn adm-btn" type="button" id="stOnline">운영진 · 접속 중인 사람</button>':''}
+      ${isStaff()?'<button class="btn adm-btn" type="button" id="stAdmin">운영진 도구 · 모든 화면 보기</button><button class="btn adm-btn" type="button" id="stPatch">운영진 · 패치 노트</button><button class="btn adm-btn" type="button" id="stOnline">운영진 · 접속 중인 사람</button><button class="btn adm-btn" type="button" id="stIdle">운영진 · 안 하는 사람 (14일)</button>':''}
       ${!NATIVE.native&&/Android/i.test(navigator.userAgent)?'<a class="btn" id="stApk" href="download.html">📱 안드로이드 앱 받기</a>':''}
       ${UPD.on()?`<button class="btn" type="button" id="stUpd">🔄 업데이트 확인 · 지금 ${esc(NATIVE.ver)}</button>`:''}
       <button class="btn" type="button" id="stIntro">시작 화면으로</button>
@@ -5699,6 +5742,7 @@ function openSettings(){
   const ad=sh.querySelector('#stAdmin');if(ad)ad.addEventListener('click',openAdmin);
   const pn=sh.querySelector('#stPatch');if(pn)pn.addEventListener('click',openPatchNotes);
   const ol=sh.querySelector('#stOnline');if(ol)ol.addEventListener('click',openOnline);
+  const oi=sh.querySelector('#stIdle');if(oi)oi.addEventListener('click',openIdle);
   sh.querySelector('#stIntro').addEventListener('click',()=>{closeSheet();const el=$('#intro');el.hidden=false;el.classList.remove('out')});
   let arm=false;const rb=sh.querySelector('#stReset');
   rb.addEventListener('click',()=>{

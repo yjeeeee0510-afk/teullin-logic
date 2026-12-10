@@ -101,3 +101,9 @@
 - 게임 적용: 지역별 물건 60 추가, 배경 2장 중 무작위(`bg2`), 색 변형 10쌍. 시험: 틀린그림 7판·퍼즐 1판(390×844), 새 그림 66개 모두 불러옴, 오류·404 0.
 - 배포: 웹 main(sw `sekan-v117`), APK 8.3(code 83, 31.9MB)·`version.json` code 83, 서명 AAB 8.3/83(28.6MB) 대표님께 전달 → Play 업로드는 대표님. 서명 인증서 SHA-256 ed78a735…(기존 키와 같음), 키 파일은 쓰고 바로 지움.
 - 미검증(실기기): 새 그림이 휴대폰 앱에서 보이는 모습, 과자 나라 상점 광고 실제 표시.
+
+## 2026-12-10 패치 8.4 안 하는 사람 정리·닉네임 필수 (A-068·A-069, D-032)
+- 서버(Claude가 `apply_migration` `patch_8_4_idle`로 적용, 기록 `supabase/patch-8.4-idle.sql`·`changes.sql`): `_lb_live(14)`(14일 안 활동한 랭킹 행+나), `leaderboard_top`·`_me`·`_players`·`_candy_top`·`_candy_me`가 이것만 씀(적용 직후 랭킹 79줄 → 14줄 보임), `_idle_list`·`admin_idle_users`·`admin_delete_users`(운영진·14일 재확인, cascade). 적용 시점 대상 127명(게스트 99·아이디 28). **실제 삭제는 하지 않음(대표가 운영진 화면에서 고름)**.
+- 게임: `askNick`(본 게임 `showMenu`·과자 `showMap`, 로그인 상태·시작 화면 닫힌 뒤), `openNick(first)` 필수 모드(`sheet.dataset.lock`: 배경·뒤로 버튼 막음, 빈 이름 안내), `openIdle`(설정·운영진 도구), 개인정보 안내 문구. 패치 8.4, sw `sekan-v118`.
+- 확인: playwright(가짜 서버) 필수 창·배경/뒤로 막힘·빈 이름·저장, 닉네임 있으면 안 뜸, 운영진 목록·두 번 확인 삭제, 페이지 오류 0.
+
