@@ -113,3 +113,4 @@
 
 - **2026-12-10 8.3 대기**: 과자 나라 상점 광고·천국 900라운드(서버 제한 900 적용 완료)는 작업 브랜치에 준비됨. 지팀장 틀린그림 새 그림(물건 X1~X10·배경 BG30~35, 요청서 `art-src/REQUEST-spot-8.3.md`)을 받아 검수·적용한 뒤 웹 main·앱 83으로 함께 출시(A-064).
 - **2026-12-10 8.3 출시(A-065)**: 새 그림(물건 60·배경 6) 승인 → 웹 main 반영, 앱 83(versionCode 83) APK(`download/teullinlogic.apk`·`version.json` code 83)·서명 AAB(`dist/teullinlogic-8.3-83-play.aab`, 대표님께 전달). **Play Console 업로드는 대표님**(83). 강제 업데이트(A-066): `min`=83 적용(APK 82 이하는 업데이트 창), Play 83 출시 확인(2026-12-10, 대표 보고) → `minPlay`=83 적용(A-067).
+- **2026-12-10 8.4 출시(A-070)**: 14일 안 한 사람 랭킹 숨김·운영진 '안 하는 사람' 정리·닉네임 필수(D-032, 서버 SQL Claude 적용 A-069) → 웹 main, 앱 84 APK·서명 AAB(`dist/teullinlogic-8.4-84-play.aab`). **Play Console 업로드는 대표님**(84). 강제 업데이트 min·minPlay는 83 유지.

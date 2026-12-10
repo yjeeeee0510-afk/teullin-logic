@@ -106,4 +106,4 @@
 - 서버(Claude가 `apply_migration` `patch_8_4_idle`로 적용, 기록 `supabase/patch-8.4-idle.sql`·`changes.sql`): `_lb_live(14)`(14일 안 활동한 랭킹 행+나), `leaderboard_top`·`_me`·`_players`·`_candy_top`·`_candy_me`가 이것만 씀(적용 직후 랭킹 79줄 → 14줄 보임), `_idle_list`·`admin_idle_users`·`admin_delete_users`(운영진·14일 재확인, cascade). 적용 시점 대상 127명(게스트 99·아이디 28). **실제 삭제는 하지 않음(대표가 운영진 화면에서 고름)**.
 - 게임: `askNick`(본 게임 `showMenu`·과자 `showMap`, 로그인 상태·시작 화면 닫힌 뒤), `openNick(first)` 필수 모드(`sheet.dataset.lock`: 배경·뒤로 버튼 막음, 빈 이름 안내), `openIdle`(설정·운영진 도구), 개인정보 안내 문구. 패치 8.4, sw `sekan-v118`.
 - 확인: playwright(가짜 서버) 필수 창·배경/뒤로 막힘·빈 이름·저장, 닉네임 있으면 안 뜸, 운영진 목록·두 번 확인 삭제, 페이지 오류 0.
-
+- **출시(A-070)**: 웹 main 반영, 앱 84 APK(`download/teullinlogic.apk`·`version.json` code 84, min·minPlay 83 그대로)·서명 AAB(`dist/teullinlogic-8.4-84-play.aab`, 같은 키 ED:78:A7:35… 확인, 대표님께 전달). Play Console 업로드는 대표님.
