@@ -1,5 +1,7 @@
 """안드로이드 앱 새로 만들어 올리기 준비 (5.8~).
 
+※ 8.4(A-071): 직접 받는 APK는 85(Play 이동 안내판)가 마지막. 앞으로는 --play(AAB)만 만든다.
+
 두 가지 배포 경로(Gradle 플레이버):
   sideload — 다운로드 페이지판 APK(자체 업데이트 O). 기본.
   play     — 구글 플레이용 AAB(자체 업데이트·권한 없음).
@@ -8,7 +10,7 @@ python3 tools/app/release.py            # sideload: APK → download/teullinlogi
 python3 tools/app/release.py --play     # play:     AAB → dist/teullinlogic-play.aab (커밋 안 함, 콘솔에 업로드)
   (ANDROID_HOME 필요, 서명 키 app/android/keystore.properties)
   --skip-build 로 빌드 건너뛰고 뒷정리만.
-  --play 에서만: --version=7.5 --code=75 로 AAB 버전을 직접 정함(기본은 index.html 패치 번호, versionCode=패치×10).
+  --version=7.5 --code=75 로 AAB 버전을 직접 정함(기본은 index.html 패치 번호, versionCode=패치×10).
     예) python3 tools/app/release.py --play --version=7.4 --code=75   (구글 플레이는 versionCode가 이전보다 커야 함)
 """
 import os, re, json, shutil, subprocess, sys
@@ -22,9 +24,8 @@ pn = re.search(r"\[\s*'%s'\s*,\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*\[(.*?)\]\s*\]"
 date, title, notes = (pn.group(1), pn.group(2), re.findall(r"'([^']*)'", pn.group(3))) if pn else ('', '', [])
 opt = lambda k: next((a.split('=', 1)[1] for a in sys.argv if a.startswith(k + '=')), None)
 gprops = ''
-if PLAY:
-    if opt('--version'): ver = opt('--version'); gprops += f' -PappVersionName={ver}'
-    if opt('--code'): code = int(opt('--code')); gprops += f' -PappVersionCode={code}'
+if opt('--version'): ver = opt('--version'); gprops += f' -PappVersionName={ver}'
+if opt('--code'): code = int(opt('--code')); gprops += f' -PappVersionCode={code}'
 run = lambda c, d, env=None: subprocess.run(c, cwd=d, shell=True, check=True, env=env)
 
 if PLAY:
@@ -51,7 +52,7 @@ else:
     if '--skip-build' not in sys.argv:
         run('node copy-web.mjs', APP)
         run('npx cap sync android', APP)
-        run('./gradlew -q assembleSideloadRelease', os.path.join(APP, 'android'))
+        run(f'./gradlew -q assembleSideloadRelease{gprops}', os.path.join(APP, 'android'))
     apk = os.path.join(APP, 'android', 'app', 'build', 'outputs', 'apk', 'sideload', 'release', 'app-sideload-release.apk')
     dst = os.path.join(ROOT, 'download', 'teullinlogic.apk'); shutil.copy(apk, dst)
     size = f'{os.path.getsize(dst) / 1048576:.1f}MB'
@@ -65,5 +66,5 @@ else:
     json.dump(info, open(os.path.join(ROOT, 'version.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # download.html 기본 글자(파일을 못 읽을 때 보임)도 맞춤
     p = os.path.join(ROOT, 'download.html'); d = open(p, encoding='utf-8').read()
-    d = re.sub(r'버전 [\d.]+ · [\d.]+MB', f'버전 {ver} · {size}', d); open(p, 'w', encoding='utf-8').write(d)
+    d = re.sub(r'버전 [\d.]+ · [\d.]+MB', f'버전 {ver} · {size}', d); open(p, 'w', encoding='utf-8').write(d)   # 8.4~ Play 안내 페이지라 바뀔 글자 없음
     print('준비 완료:', info)
