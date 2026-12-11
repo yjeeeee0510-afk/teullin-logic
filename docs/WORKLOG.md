@@ -107,3 +107,9 @@
 - 게임: `askNick`(본 게임 `showMenu`·과자 `showMap`, 로그인 상태·시작 화면 닫힌 뒤), `openNick(first)` 필수 모드(`sheet.dataset.lock`: 배경·뒤로 버튼 막음, 빈 이름 안내), `openIdle`(설정·운영진 도구), 개인정보 안내 문구. 패치 8.4, sw `sekan-v118`.
 - 확인: playwright(가짜 서버) 필수 창·배경/뒤로 막힘·빈 이름·저장, 닉네임 있으면 안 뜸, 운영진 목록·두 번 확인 삭제, 페이지 오류 0.
 - **출시(A-070)**: 웹 main 반영, 앱 84 APK(`download/teullinlogic.apk`·`version.json` code 84, min·minPlay 83 그대로)·서명 AAB(`dist/teullinlogic-8.4-84-play.aab`, 같은 키 ED:78:A7:35… 확인, 대표님께 전달). Play Console 업로드는 대표님.
+
+## 2026-12-11 8.4 보완판 출시 (A-071~A-073, D-033)
+- 운영진 도구 정리(4묶음 삭제·제목 '운영진 도구'·'운영 관리' 칸), 설정 메뉴 운영진 버튼 하나.
+- APK 정리 C안: 마지막 APK 85(이름 8.4, `UPD.moveToPlay` 닫을 수 없는 Play 이동 창), `version.json` code 85·min 85(기존 APK 83·84 강제 업데이트 → 이동 창), minPlay 83 유지. 다운로드 페이지·설정 버튼 Play 안내. `release.py`는 APK도 `--version/--code` 받음(앞으로 APK는 안 만듦).
+- Play AAB 8.4/84 재빌드(`dist/teullinlogic-8.4-84-play.aab`, 같은 키 확인, 어제 84 AAB 폐기). Play Console 업로드는 대표님.
+
